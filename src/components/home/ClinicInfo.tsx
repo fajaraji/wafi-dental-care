@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useLocale } from "next-intl";
 
 const workingDays = [
   { day: "Senin / Monday", time: "08:00 - 21:00" },
@@ -13,8 +14,10 @@ const workingDays = [
 ];
 
 export function ClinicInfo() {
+  const isId = useLocale() === "id";
+  const jakartaWeekday = (new Date(Date.now() + 7 * 3600000).getUTCDay() + 6) % 7;
   return (
-    <section className="py-20 sm:py-28 bg-surface-white">
+    <section className="overflow-x-clip py-20 sm:py-28 bg-surface-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Map & Address */}
@@ -25,13 +28,13 @@ export function ClinicInfo() {
           >
             <p className="eyebrow flex items-center gap-3">
               <span className="hairline w-10" />
-              Lokasi Kami
+              {isId ? "Lokasi Kami" : "Our location"}
             </p>
             <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-brand-800">
-              Sangat Strategis &amp; Mudah Diakses
+              {isId ? "Sangat Strategis & Mudah Diakses" : "Easy to reach in Sleman"}
             </h2>
             <p className="mt-3 text-text-muted">
-              Dekat dari Kampus UPN, FBE UII, Amikom, dan Pakuwon Mall
+              {isId ? "Dekat dari Kampus UPN, FBE UII, Amikom, dan Pakuwon Mall" : "Near UPN, FBE UII, Amikom and Pakuwon Mall."}
             </p>
 
             {/* Address Card */}
@@ -56,7 +59,7 @@ export function ClinicInfo() {
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-gold-600"
                   >
-                    Buka di Google Maps
+                    {isId ? "Buka di Google Maps" : "Open in Google Maps"}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6m4-3h6v6m-11 5L21 3" />
                     </svg>
@@ -89,13 +92,13 @@ export function ClinicInfo() {
           >
             <p className="eyebrow flex items-center gap-3">
               <span className="hairline w-10" />
-              Jam Praktik
+              {isId ? "Jam Praktik" : "Clinic hours"}
             </p>
             <h2 className="mt-4 font-display text-4xl font-medium leading-tight text-brand-800">
-              Buka Setiap Hari
+              {isId ? "Buka Setiap Hari" : "Open every day"}
             </h2>
             <p className="mt-3 text-text-muted">
-              Melayani pasien 7 hari seminggu dengan jam praktik yang panjang
+              {isId ? "Melayani pasien 7 hari seminggu dengan jam praktik yang panjang" : "Appointments are available seven days a week."}
             </p>
 
             {/* Hours Table */}
@@ -105,13 +108,13 @@ export function ClinicInfo() {
                   <div
                     key={index}
                     className={`flex items-center justify-between px-6 py-4 ${
-                      index === new Date().getDay() - 1
+                      index === jakartaWeekday
                         ? "bg-brand-50 border-l-2 border-gold-500"
                         : ""
                     }`}
                   >
                     <span className="text-sm font-medium text-text-secondary">
-                      {schedule.day}
+                      {schedule.day.split(" / ")[isId ? 0 : 1]}
                     </span>
                     <span className="text-sm font-semibold text-brand-700">
                       {schedule.time}
@@ -124,7 +127,7 @@ export function ClinicInfo() {
             {/* Nearby Landmarks */}
             <div className="mt-8">
               <h3 className="font-display text-lg font-medium text-brand-800 mb-4">
-                Dekat Dengan:
+                {isId ? "Tempat terdekat" : "Nearby landmarks"}
               </h3>
               <div className="grid grid-cols-2 gap-3">
                 {[
