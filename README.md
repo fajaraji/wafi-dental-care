@@ -1,5 +1,7 @@
 # Wafi Dental Care
 
+[Indonesian website](https://wafi-dental-care.fajaraji2515.workers.dev/id) · [English website](https://wafi-dental-care.fajaraji2515.workers.dev/en) · [Appointment demo](https://wafi-dental-care.fajaraji2515.workers.dev/id/booking)
+
 A bilingual (Indonesian / English) dental clinic website and admin dashboard for **Wafi Dental Care** — a dental clinic in Yogyakarta, Indonesia. Includes a public marketing site, an online 5-step booking flow with **Midtrans Snap** payment, and a full admin dashboard for managing clinic operations.
 
 ## Explore the implementation
@@ -27,90 +29,27 @@ A patient selects a service and an available slot. The booking and payment route
 | Framework | Next.js 15 (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS v4 |
-| Database | Neon.tech PostgreSQL (serverless) |
+| Database | Cloudflare D1 (SQLite) |
 | ORM | Drizzle ORM |
 | Auth | NextAuth.js v5 (Auth.js) |
 | Payments | Midtrans Snap |
 | i18n | next-intl |
 | Animation | Motion |
-| Deployment | Vercel |
+| Deployment | Cloudflare Workers through OpenNext |
+| Media | Dedicated Cloudflare R2 bucket |
 
-## Getting Started
+## Development
 
-### Prerequisites
+Install Node 22.18 or newer, install dependencies with `npm ci`, then initialize the local database and preview the app.
 
-- Node.js 18.18+ (or 20+)
-- A Neon PostgreSQL database (or any Postgres)
-- Midtrans sandbox account (for payments)
-
-### Installation
-
-```bash
-npm install
-```
-
-### Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in the values:
-
-```bash
-cp .env.example .env.local
-```
-
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string (Neon) |
-| `MIDTRANS_SERVER_KEY` | Midtrans server key |
-| `MIDTRANS_CLIENT_KEY` | Midtrans client key |
-| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | Client key exposed to browser for Snap |
-| `MIDTRANS_IS_PRODUCTION` | `true` for production, `false` for sandbox |
-| `AUTH_SECRET` | NextAuth secret (`openssl rand -base64 32`) |
-| `AUTH_URL` | Base URL of the app |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Default admin credentials (seeded) |
-
-### Database Setup
-
-1. Create a Neon database and set `DATABASE_URL`.
-2. Push the schema (dev) or run migrations:
-
-```bash
-npm run db:push
-# or
-npm run db:generate
-npm run db:migrate
-```
-
-3. Seed master data (services, doctors, testimonials, blog, admin user):
-
-```bash
-npm run db:seed-db
-```
-
-### Run Locally
-
-```bash
+```sh
+npx wrangler d1 migrations apply wafi-dental-care-db --local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). It redirects to `/id` by default.
+The original fixtures seed 17 services, 5 doctors, 29 weekly schedules, 8 testimonials and 4 articles. The hosted portfolio uses fictional appointment data. Without a Midtrans server key, the form records an explicitly labeled demo appointment and collects no payment. Demo appointments are excluded from revenue reports. If a sandbox or production merchant is configured separately, Snap checkout and verified webhook processing use that merchant.
 
-- **Admin panel:** http://localhost:3000/admin/login
-- Default login: `admin@wafidentalcare.com` / `admin123` (change in production)
-
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Lint the codebase |
-| `npm run db:generate` | Generate Drizzle migrations |
-| `npm run db:migrate` | Apply Drizzle migrations |
-| `npm run db:push` | Push schema directly (dev) |
-| `npm run db:studio` | Open Drizzle Studio |
-| `npm run db:seed` | Run seed script |
-| `npm run db:seed-db` | Seed PostgreSQL database |
+Set a strong `AUTH_SECRET` for Auth.js. To provision or rotate an administrator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the operator's environment and run `node scripts/set-admin.mjs --remote`. Omit `--remote` for local testing. The admin dashboard at `/admin/login` requires an explicitly provisioned account.
 
 ## Project Structure
 
@@ -148,14 +87,16 @@ src/
 
 ## Deployment
 
-Deploy to Vercel:
+The Worker binds only `wafi-dental-care-db` and `wafi-dental-care-media`. Mirror files below `public/images/` to R2 under the matching `images/` key. The Worker serves these images through the same origin. Fonts are self-hosted with their licenses.
 
-1. Push this repository to GitHub.
-2. Import the repo in Vercel.
-3. Add all environment variables from `.env.example`.
-4. Deploy.
+```sh
+npx wrangler d1 migrations apply wafi-dental-care-db --remote
+npx opennextjs-cloudflare build
+npx wrangler deploy
+npx wrangler secret put AUTH_SECRET
+```
 
-Configure the Neon connection and initialize the schema using the Database Setup section before testing booking or admin routes.
+For a separately configured Midtrans sandbox, set the `MIDTRANS_SERVER_KEY` Worker secret and configure the notification URL as `/api/midtrans/webhook` on the deployed origin. Provider inquiries cross-check order identity, currency and price. Database triggers reject overlapping appointments for each doctor's service duration.
 
 ## License
 

@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { eq } from "drizzle-orm";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { adminUsers, loginAttempts } from "@/lib/db/schema";
 import crypto from "crypto";
 
@@ -9,20 +9,28 @@ const MAX_ATTEMPTS = 5;
 const LOCK_MS = 60 * 1000; // 1 minute
 
 async function isLocked(email: string): Promise<boolean> {
-  const rows = await db.select().from(loginAttempts).where(eq(loginAttempts.email, email)).limit(1);
+  const rows = await getDb()
+    .select()
+    .from(loginAttempts)
+    .where(eq(loginAttempts.email, email))
+    .limit(1);
   const rec = rows[0];
   if (!rec || !rec.lockedUntil) return false;
   if (rec.lockedUntil.getTime() > Date.now()) return true;
-  await db.delete(loginAttempts).where(eq(loginAttempts.email, email));
+  await getDb().delete(loginAttempts).where(eq(loginAttempts.email, email));
   return false;
 }
 
 async function recordFailure(email: string) {
-  const rows = await db.select().from(loginAttempts).where(eq(loginAttempts.email, email)).limit(1);
+  const rows = await getDb()
+    .select()
+    .from(loginAttempts)
+    .where(eq(loginAttempts.email, email))
+    .limit(1);
   const rec = rows[0];
   const count = (rec?.count ?? 0) + 1;
   if (count >= MAX_ATTEMPTS) {
-    await db
+    await getDb()
       .insert(loginAttempts)
       .values({ email, count: 0, lockedUntil: new Date(Date.now() + LOCK_MS) })
       .onConflictDoUpdate({
@@ -30,7 +38,7 @@ async function recordFailure(email: string) {
         set: { count: 0, lockedUntil: new Date(Date.now() + LOCK_MS) },
       });
   } else {
-    await db
+    await getDb()
       .insert(loginAttempts)
       .values({ email, count, lockedUntil: null })
       .onConflictDoUpdate({
@@ -41,32 +49,46 @@ async function recordFailure(email: string) {
 }
 
 async function clearAttempts(email: string) {
-  await db.delete(loginAttempts).where(eq(loginAttempts.email, email));
+  await getDb().delete(loginAttempts).where(eq(loginAttempts.email, email));
 }
 
-function hashPassword(password: string): string {
-  const salt = crypto.randomBytes(16).toString("hex");
-  const hash = crypto
-    .pbkdf2Sync(password, salt, 1000, 64, "sha512")
-    .toString("hex");
-  return `${salt}:${hash}`;
-}
-
-function verifyPassword(password: string, stored: string): boolean {
-  const [salt, hash] = stored.split(":");
-  const verify = crypto
-    .pbkdf2Sync(password, salt, 1000, 64, "sha512")
-    .toString("hex");
-  return hash === verify;
+async function verifyPassword(
+  password: string,
+  stored: string,
+): Promise<boolean> {
+  const parts = stored.split(":");
+  const [iterations, salt, hash] =
+    parts.length === 2 ? ["1000", ...parts] : parts;
+  if (
+    !["1000", "100000"].includes(iterations) ||
+    !/^[0-9a-f]{128}$/i.test(hash)
+  )
+    return false;
+  const utf8 = new TextEncoder();
+  const key = await globalThis.crypto.subtle.importKey(
+    "raw",
+    utf8.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  const bits = await globalThis.crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      hash: "SHA-512",
+      salt: utf8.encode(salt),
+      iterations: Number(iterations),
+    },
+    key,
+    512,
+  );
+  return crypto.timingSafeEqual(Buffer.from(bits), Buffer.from(hash, "hex"));
 }
 
 const authSecret = process.env.AUTH_SECRET;
 
-if (!authSecret && process.env.NODE_ENV === "production") {
-  throw new Error("AUTH_SECRET is required in production");
-}
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/admin/login",
@@ -81,12 +103,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        const email = credentials.email as string;
+        const email = String(credentials.email).trim().toLowerCase();
         if (await isLocked(email)) {
           throw new Error("Terlalu banyak percobaan. Coba lagi dalam 1 menit.");
         }
 
-        const users = await db
+        const users = await getDb()
           .select()
           .from(adminUsers)
           .where(eq(adminUsers.email, email))
@@ -98,9 +120,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        const valid = verifyPassword(
+        const valid = await verifyPassword(
           credentials.password as string,
-          user.passwordHash
+          user.passwordHash,
         );
 
         if (!valid) {
@@ -135,5 +157,3 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   secret: authSecret,
 });
-
-export { hashPassword };

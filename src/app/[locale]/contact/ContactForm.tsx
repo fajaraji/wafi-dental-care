@@ -17,7 +17,7 @@ export default function ContactForm({ locale }: { locale: string }) {
       setStatus("sending");
 
       try {
-        // Save lead to Neon DB
+        // Save the inquiry before opening the visitor's messaging app.
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

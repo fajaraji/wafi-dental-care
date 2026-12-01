@@ -1,156 +1,151 @@
 import { NextRequest, NextResponse } from "next/server";
-import { generateSnapToken, generateOrderId, SnapParam } from "@/lib/midtrans";
-import { db } from "@/lib/db";
+import { and, eq, sql } from "drizzle-orm";
+import { z } from "zod";
+import { getDb } from "@/lib/db";
 import { patients, bookings } from "@/lib/db/schema";
-import { eq, and, ne } from "drizzle-orm";
-import { getServiceByIdFromDb, getDoctorByIdFromDb } from "@/lib/db/queries";
+import { getServiceByIdFromDb } from "@/lib/db/queries";
+import { availableSlots } from "@/lib/availability";
+import { generateSnapToken } from "@/lib/midtrans";
 
+const input = z.object({
+  requestId: z.string().uuid(),
+  serviceId: z.number().int().positive(),
+  doctorId: z.number().int().positive(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  timeSlot: z.string().regex(/^\d{2}:\d{2}$/),
+  locale: z.enum(["id", "en"]).default("id"),
+  patientName: z.string().trim().min(2).max(100),
+  patientPhone: z
+    .string()
+    .trim()
+    .regex(/^[+0-9 ()-]{7,24}$/),
+  patientEmail: z
+    .union([z.string().email().max(200), z.literal("")])
+    .optional(),
+  notes: z.string().max(1000).optional(),
+});
+const error = (message: string, status: number) =>
+  NextResponse.json({ error: message }, { status });
 export async function POST(req: NextRequest) {
+  const valid = input.safeParse(await req.json().catch(() => null));
+  if (!valid.success) return error("Periksa kembali data reservasi.", 400);
+  const b = valid.data,
+    db = getDb(),
+    orderId = "WDC-" + b.requestId;
+  const receipt = "/" + b.locale + "/booking/success?order_id=" + orderId;
+  const lookup = async () =>
+    (
+      await db
+        .select()
+        .from(bookings)
+        .where(eq(bookings.bookingCode, orderId))
+        .limit(1)
+    )[0];
+  const previous = await lookup();
+  if (previous)
+    return NextResponse.json({
+      order_id: orderId,
+      redirect_url:
+        previous.status === "pending" && previous.checkoutUrl
+          ? previous.checkoutUrl
+          : receipt,
+    });
+  const [service, slots] = await Promise.all([
+    getServiceByIdFromDb(b.serviceId),
+    availableSlots(b.doctorId, b.serviceId, b.date),
+  ]);
+  if (
+    !service?.isActive ||
+    !slots.some((s) => s.time === b.timeSlot && s.available)
+  )
+    return error("Jadwal tidak tersedia. Pilih sesi lain.", 409);
+  const demo = !process.env.MIDTRANS_SERVER_KEY;
   try {
-    const body = await req.json();
-    const {
-      serviceId,
-      doctorId,
-      date,
-      timeSlot,
-      patientName,
-      patientEmail,
-      patientPhone,
-      notes,
-      locale = "id",
-    } = body;
-
-    // Validate
-    if (!serviceId || !doctorId || !date || !timeSlot || !patientName || !patientPhone) {
-      return NextResponse.json(
-        { error: "Semua field wajib diisi" },
-        { status: 400 }
-      );
-    }
-
-    const service = await getServiceByIdFromDb(Number(serviceId));
-    const doctor = await getDoctorByIdFromDb(Number(doctorId));
-
-    if (!service || !doctor) {
-      return NextResponse.json(
-        { error: "Layanan atau dokter tidak ditemukan" },
-        { status: 404 }
-      );
-    }
-
-    // Normalize "HH:MM" -> "HH:MM:00" for `time` column
-    const timeSlotNorm = timeSlot.length === 5 ? `${timeSlot}:00` : timeSlot;
-
-    // Prevent double-booking same doctor + date + slot
-    const conflict = await db
-      .select()
-      .from(bookings)
-      .where(
-        and(
-          eq(bookings.doctorId, Number(doctorId)),
-          eq(bookings.bookingDate, date),
-          eq(bookings.timeSlot, timeSlotNorm),
-          ne(bookings.status, "cancelled")
-        )
-      )
-      .limit(1);
-
-    if (conflict.length > 0) {
-      return NextResponse.json(
-        { error: "Jadwal ini sudah dibooking. Silakan pilih waktu lain." },
-        { status: 409 }
-      );
-    }
-
-    const orderId = generateOrderId("WDC");
-    const isId = locale === "id";
-
-    const snapParams: SnapParam = {
-      transaction_details: {
+    await db.batch([
+      db
+        .insert(patients)
+        .values({
+          name: b.patientName,
+          email: b.patientEmail || null,
+          phone: b.patientPhone,
+        })
+        .onConflictDoNothing(),
+      db
+        .insert(bookings)
+        .values({
+          bookingCode: orderId,
+          patientId: sql`(select id from patients where phone=${b.patientPhone})`,
+          doctorId: b.doctorId,
+          serviceId: b.serviceId,
+          bookingDate: b.date,
+          timeSlot: b.timeSlot,
+          durationMinutes: service.duration,
+          status: demo ? "confirmed" : "pending",
+          paymentStatus: demo ? "demo" : "pending",
+          midtransOrderId: demo ? null : orderId,
+          totalAmount: service.price,
+          notes: b.notes || null,
+        }),
+    ]);
+  } catch (err) {
+    const existing = await lookup();
+    if (existing)
+      return NextResponse.json({
         order_id: orderId,
-        gross_amount: service.price,
-      },
+        redirect_url: existing.checkoutUrl || receipt,
+      });
+    if (
+      String(err).includes("slot occupied") ||
+      String((err as Error).cause).includes("slot occupied")
+    )
+      return error("Jadwal sudah dipesan. Pilih waktu lain.", 409);
+    return error("Reservasi belum tersimpan.", 503);
+  }
+  if (demo)
+    return NextResponse.json({ order_id: orderId, redirect_url: receipt });
+  try {
+    const snap = await generateSnapToken({
+      transaction_details: { order_id: orderId, gross_amount: service.price },
       customer_details: {
-        first_name: patientName,
-        email: patientEmail || undefined,
-        phone: patientPhone,
+        first_name: b.patientName,
+        email: b.patientEmail || undefined,
+        phone: b.patientPhone,
       },
       item_details: [
         {
-          id: `SVC-${service.id}`,
+          id: "SVC-" + b.serviceId,
           price: service.price,
           quantity: 1,
-          name: (isId ? service.titleId : service.titleEn).slice(0, 50),
+          name: (b.locale === "id" ? service.titleId : service.titleEn).slice(
+            0,
+            50,
+          ),
         },
       ],
       callbacks: {
-        finish: `${req.nextUrl.origin}/${locale}/booking/success?order_id=${orderId}`,
-        error: `${req.nextUrl.origin}/${locale}/booking?status=error`,
-        pending: `${req.nextUrl.origin}/${locale}/booking?status=pending`,
-      },
-    };
-
-    const snapResponse = await generateSnapToken(snapParams);
-
-    // Upsert patient by phone
-    const existingPatients = await db
-      .select()
-      .from(patients)
-      .where(eq(patients.phone, patientPhone))
-      .limit(1);
-    let patientId = existingPatients[0]?.id;
-    if (!patientId) {
-      const [created] = await db
-        .insert(patients)
-        .values({
-          name: patientName,
-          email: patientEmail || null,
-          phone: patientPhone,
-        })
-        .returning({ id: patients.id });
-      patientId = created.id;
-    }
-
-    // Persist booking (status pending until webhook confirms payment)
-    const [booking] = await db
-      .insert(bookings)
-      .values({
-        bookingCode: orderId,
-        patientId,
-        doctorId: Number(doctorId),
-        serviceId: Number(serviceId),
-        bookingDate: date,
-        timeSlot: timeSlotNorm,
-        status: "pending",
-        paymentStatus: "pending",
-        midtransOrderId: orderId,
-        totalAmount: service.price,
-        notes: notes || null,
-      })
-      .returning({ id: bookings.id });
-
-    return NextResponse.json({
-      token: snapResponse.token,
-      redirect_url: snapResponse.redirect_url,
-      order_id: orderId,
-      bookingId: booking.id,
-      metadata: {
-        serviceId,
-        doctorId,
-        date,
-        timeSlot,
-        patientName,
-        patientEmail,
-        patientPhone,
-        notes,
-        amount: service.price,
+        finish: req.nextUrl.origin + receipt,
+        pending: req.nextUrl.origin + receipt,
+        error: req.nextUrl.origin + receipt,
       },
     });
-  } catch (err: unknown) {
-    console.error("Snap token error:", err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Gagal membuat token pembayaran" },
-      { status: 500 }
+    await db
+      .update(bookings)
+      .set({ checkoutUrl: snap.redirect_url })
+      .where(eq(bookings.bookingCode, orderId));
+    return NextResponse.json({
+      order_id: orderId,
+      redirect_url: snap.redirect_url,
+    });
+  } catch {
+    await db
+      .update(bookings)
+      .set({ status: "cancelled", paymentStatus: "error" })
+      .where(
+        and(eq(bookings.bookingCode, orderId), eq(bookings.status, "pending")),
+      );
+    return error(
+      "Layanan pembayaran belum tersedia. Silakan pilih sesi lagi.",
+      503,
     );
   }
 }

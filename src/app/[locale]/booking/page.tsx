@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import { formatIDR, dayNames } from "@/lib/utils/helpers";
@@ -238,7 +238,7 @@ function SelectDoctor({
 }
 
 function SelectSchedule({
-  doctorId,
+  serviceId, doctorId,
   date,
   timeSlot,
   onDateChange,
@@ -249,6 +249,7 @@ function SelectSchedule({
   ct,
   doctors,
 }: {
+  serviceId: number | null;
   doctorId: number | null;
   date: string | null;
   timeSlot: string | null;
@@ -260,35 +261,22 @@ function SelectSchedule({
   ct: (k: string) => string;
   doctors: DoctorWithSchedules[];
 }) {
-  const slots: { time: string; available: boolean }[] = (() => {
-    if (!doctorId || !date) return [];
-    const doctor = doctors.find((d) => d.id === doctorId);
-    if (!doctor) return [];
-    const dayOfWeek = new Date(date + "T00:00:00").getDay();
-    const schedule = doctor.schedules.find((s) => s.dayOfWeek === dayOfWeek);
-    if (!schedule) return [];
-    const [sh, sm] = schedule.startTime.split(":").map(Number);
-    const [eh, em] = schedule.endTime.split(":").map(Number);
-    const start = sh * 60 + sm;
-    const end = eh * 60 + em;
-    const out: { time: string; available: boolean }[] = [];
-    for (let m = start; m < end; m += 30) {
-      const h = Math.floor(m / 60);
-      const min = m % 60;
-      out.push({
-        time: `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`,
-        available: true,
-      });
-    }
-    return out;
-  })();
+  const [slots,setSlots] = useState<{time:string;available:boolean}[]>([]);
+  useEffect(()=>{
+    setSlots([]);
+    if(!doctorId || !serviceId || !date)return;
+    const controller=new AbortController();
+    fetch("/api/booking/availability?doctor="+doctorId+"&service="+serviceId+"&date="+date,{signal:controller.signal})
+      .then(r=>r.json()).then(d=>setSlots(d.slots||[])).catch(()=>{});
+    return ()=>controller.abort();
+  },[doctorId,serviceId,date]);
 
   // Generate next 14 dates
-  const today = new Date();
+  const today = new Date(Date.now()+7*3600000);
   const dates: string[] = [];
   for (let i = 0; i < 14; i++) {
     const d = new Date(today);
-    d.setDate(today.getDate() + i + 1); // start from tomorrow
+    d.setUTCDate(today.getUTCDate() + i + 1); // start from tomorrow
     dates.push(d.toISOString().slice(0, 10));
   }
 
@@ -627,6 +615,8 @@ export default function BookingPage() {
     patientPhone: "",
     notes: "",
   });
+  const requestId=useRef("");
+  const [demo,setDemo]=useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
   const [services, setServices] = useState<Service[]>([]);
@@ -638,6 +628,7 @@ export default function BookingPage() {
       .then((r) => r.json())
       .then((data) => {
         if (mounted) {
+          setDemo(data.demo === true);
           setServices(data.services ?? []);
           setDoctors(data.doctors ?? []);
         }
@@ -649,7 +640,7 @@ export default function BookingPage() {
   }, []);
 
   const updateForm = useCallback(
-    (patch: Partial<BookingFormData>) => setForm((f) => ({ ...f, ...patch })),
+    (patch: Partial<BookingFormData>) => {requestId.current="";setForm((f) => ({ ...f, ...patch }));},
     []
   );
 
@@ -658,10 +649,11 @@ export default function BookingPage() {
     setError("");
 
     try {
+      requestId.current ||= crypto.randomUUID();
       const res = await fetch("/api/midtrans/token", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ ...form, locale,requestId:requestId.current }),
       });
 
       const data: SnapResponse & { error?: string } = await res.json();
@@ -672,37 +664,7 @@ export default function BookingPage() {
         return;
       }
 
-      // Load Midtrans Snap
-      if (!window.snap) {
-        const script = document.createElement("script");
-        script.src =
-          "https://app.sandbox.midtrans.com/snap/snap.js";
-        script.setAttribute(
-        "data-client-key",
-        process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || "SB-Mid-client-placeholder"
-      );
-        await new Promise<void>((resolve, reject) => {
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error("Gagal memuat Midtrans"));
-          document.head.appendChild(script);
-        });
-      }
-
-      window.snap!.pay(data.token, {
-        onSuccess() {
-          window.location.href = `/${locale}/booking/success?order_id=${data.order_id}`;
-        },
-        onPending() {
-          window.location.href = `/${locale}/booking/success?order_id=${data.order_id}&status=pending`;
-        },
-        onError() {
-          setError("Pembayaran gagal. Silakan coba lagi.");
-          setIsProcessing(false);
-        },
-        onClose() {
-          setIsProcessing(false);
-        },
-      });
+      window.location.assign(data.redirect_url);
     } catch {
       setError("Terjadi kesalahan. Silakan coba lagi.");
       setIsProcessing(false);
@@ -724,6 +686,7 @@ export default function BookingPage() {
       {/* Booking Steps */}
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          {demo && <p className="mb-5 rounded-xl bg-surface-light p-4 text-sm text-ink">{locale==="id"?"Demo portofolio. Gunakan data fiktif. Reservasi disimulasikan tanpa tagihan atau kunjungan klinik.":"Portfolio demo. Use fictional details. Reservations are simulated without a charge or a clinic appointment."}</p>}
           <StepIndicator step={step} t={t} />
 
           {error && (
@@ -765,6 +728,7 @@ export default function BookingPage() {
             {step === 3 && (
               <SelectSchedule
                 key="s3"
+                serviceId={form.serviceId}
                 doctorId={form.doctorId}
                 date={form.date}
                 timeSlot={form.timeSlot}

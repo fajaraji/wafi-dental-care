@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { blogPosts } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/auth";
@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     }
 
     const publishedAt = await parseDate(body.publishedAt);
-    const [created] = await db
+    const [created] = await getDb()
       .insert(blogPosts)
       .values({
         titleId: body.titleId,
@@ -62,7 +62,7 @@ export async function PUT(req: NextRequest) {
     }
 
     const publishedAt = await parseDate(body.publishedAt);
-    await db
+    await getDb()
       .update(blogPosts)
       .set({
         titleId: body.titleId,
@@ -101,7 +101,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "id required" }, { status: 400 });
     }
 
-    await db.delete(blogPosts).where(eq(blogPosts.id, id));
+    await getDb().delete(blogPosts).where(eq(blogPosts.id, id));
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Delete blog post error:", err);

@@ -1,13 +1,13 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { bookings, patients, doctors, services } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import BookingActions from "./BookingActions";
 
 export default async function AdminBookingsPage() {
-  const allBookings = await db.select().from(bookings).orderBy(bookings.createdAt);
-  const allPatients = await db.select().from(patients);
-  const allDoctors = await db.select().from(doctors);
-  const allServices = await db.select().from(services);
+  const allBookings = await getDb().select().from(bookings).orderBy(bookings.createdAt);
+  const allPatients = await getDb().select().from(patients);
+  const allDoctors = await getDb().select().from(doctors);
+  const allServices = await getDb().select().from(services);
 
   const getPatient = (id: number | null) => allPatients.find((p) => p.id === id);
   const getDoctor = (id: number | null) => allDoctors.find((d) => d.id === id);

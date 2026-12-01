@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { blogPosts } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import BlogForm from "../BlogForm";
@@ -10,7 +10,7 @@ export default async function EditBlogPostPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const rows = await db.select().from(blogPosts).where(eq(blogPosts.id, Number(id)));
+  const rows = await getDb().select().from(blogPosts).where(eq(blogPosts.id, Number(id)));
   const post = rows[0];
   if (!post) notFound();
 

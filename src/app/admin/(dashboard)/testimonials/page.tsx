@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { testimonials } from "@/lib/db/schema";
 import TestimonialDeleteButton from "./TestimonialDeleteButton";
 
 export default async function AdminTestimonialsPage() {
-  const items = await db.select().from(testimonials).orderBy(testimonials.id);
+  const items = await getDb().select().from(testimonials).orderBy(testimonials.id);
 
   return (
     <div>

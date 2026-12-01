@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://wafidentalcare.id"),
+  metadataBase: new URL("https://wafi-dental-care.fajaraji2515.workers.dev"),
   title: {
     default: "Wafi Dental Care — Tepat Tindakanya, Jelas Biayanya",
     template: "%s — Wafi Dental Care",
@@ -34,10 +23,10 @@ export const metadata: Metadata = {
     "wafi dental care",
   ],
   alternates: {
-    canonical: "https://wafidentalcare.id",
+    canonical: "https://wafi-dental-care.fajaraji2515.workers.dev",
     languages: {
-      id: "https://wafidentalcare.id/id",
-      en: "https://wafidentalcare.id/en",
+      id: "https://wafi-dental-care.fajaraji2515.workers.dev/id",
+      en: "https://wafi-dental-care.fajaraji2515.workers.dev/en",
     },
   },
   robots: { index: true, follow: true },
@@ -49,7 +38,7 @@ export const metadata: Metadata = {
     title: "Wafi Dental Care — Tepat Tindakanya, Jelas Biayanya",
     description:
       "Klinik gigi profesional di Yogyakarta. Dokter berpengalaman, alat steril, layanan lengkap.",
-    url: "https://wafidentalcare.id",
+    url: "https://wafi-dental-care.fajaraji2515.workers.dev",
     images: [
       {
         url: "/og-image.png",
@@ -66,9 +55,6 @@ export const metadata: Metadata = {
       "Klinik gigi profesional di Yogyakarta. Dokter berpengalaman, alat steril, layanan lengkap.",
     images: ["/og-image.png"],
   },
-  verification: {
-    google: "google-site-verification-placeholder",
-  },
   category: "Healthcare",
 };
 
@@ -76,9 +62,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Dentist",
   name: "Wafi Dental Care",
-  image: "https://wafidentalcare.id/logo.png",
-  "@id": "https://wafidentalcare.id",
-  url: "https://wafidentalcare.id",
+  image: "https://wafi-dental-care.fajaraji2515.workers.dev/logo.png",
+  "@id": "https://wafi-dental-care.fajaraji2515.workers.dev",
+  url: "https://wafi-dental-care.fajaraji2515.workers.dev",
   telephone: "+6287726652023",
   priceRange: "Rp500,000 - Rp15,000,000",
   address: {
@@ -121,7 +107,6 @@ export default function RootLayout({
 }) {
   return (
     <html
-      className={`${inter.variable} ${playfair.variable}`}
       lang="id"
       suppressHydrationWarning
     >

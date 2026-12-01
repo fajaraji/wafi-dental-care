@@ -1,4 +1,4 @@
-import { db } from "./index";
+import { getDb } from "./index";
 import {
   blogPosts,
   services,
@@ -33,7 +33,7 @@ function normalizeBlog(post: typeof blogPosts.$inferSelect): BlogPost {
 }
 
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
-  const rows = await db
+  const rows = await getDb()
     .select()
     .from(blogPosts)
     .where(eq(blogPosts.isPublished, true))
@@ -42,7 +42,7 @@ export async function getPublishedBlogPosts(): Promise<BlogPost[]> {
 }
 
 export async function getBlogPostBySlugFromDb(slug: string): Promise<BlogPost | null> {
-  const rows = await db
+  const rows = await getDb()
     .select()
     .from(blogPosts)
     .where(and(eq(blogPosts.slug, slug), eq(blogPosts.isPublished, true)));
@@ -60,11 +60,11 @@ export async function getBlogCategoriesFromDb(): Promise<string[]> {
 export type Service = typeof services.$inferSelect;
 
 export async function getServicesFromDb(): Promise<Service[]> {
-  return db.select().from(services).where(eq(services.isActive, true)).orderBy(services.id);
+  return getDb().select().from(services).where(eq(services.isActive, true)).orderBy(services.id);
 }
 
 export async function getServiceBySlugFromDb(slug: string): Promise<Service | null> {
-  const rows = await db
+  const rows = await getDb()
     .select()
     .from(services)
     .where(and(eq(services.slug, slug), eq(services.isActive, true)));
@@ -72,7 +72,7 @@ export async function getServiceBySlugFromDb(slug: string): Promise<Service | nu
 }
 
 export async function getServiceByIdFromDb(id: number): Promise<Service | null> {
-  const rows = await db.select().from(services).where(eq(services.id, id));
+  const rows = await getDb().select().from(services).where(eq(services.id, id));
   return rows[0] ?? null;
 }
 
@@ -87,8 +87,8 @@ export type Doctor = typeof doctors.$inferSelect;
 export type DoctorSchedule = typeof doctorSchedules.$inferSelect;
 
 export async function getDoctorsFromDb(): Promise<(Doctor & { schedules: DoctorSchedule[] })[]> {
-  const docs = await db.select().from(doctors).where(eq(doctors.isActive, true)).orderBy(doctors.id);
-  const scheds = await db.select().from(doctorSchedules).where(eq(doctorSchedules.isActive, true));
+  const docs = await getDb().select().from(doctors).where(eq(doctors.isActive, true)).orderBy(doctors.id);
+  const scheds = await getDb().select().from(doctorSchedules).where(eq(doctorSchedules.isActive, true));
   return docs.map((d) => ({
     ...d,
     schedules: scheds
@@ -102,10 +102,10 @@ export async function getDoctorsFromDb(): Promise<(Doctor & { schedules: DoctorS
 }
 
 export async function getDoctorByIdFromDb(id: number): Promise<(Doctor & { schedules: DoctorSchedule[] }) | null> {
-  const rows = await db.select().from(doctors).where(and(eq(doctors.id, id), eq(doctors.isActive, true)));
+  const rows = await getDb().select().from(doctors).where(and(eq(doctors.id, id), eq(doctors.isActive, true)));
   const d = rows[0];
   if (!d) return null;
-  const scheds = await db
+  const scheds = await getDb()
     .select()
     .from(doctorSchedules)
     .where(and(eq(doctorSchedules.doctorId, id), eq(doctorSchedules.isActive, true)));
@@ -124,7 +124,7 @@ export async function getDoctorByIdFromDb(id: number): Promise<(Doctor & { sched
 export type Testimonial = typeof testimonials.$inferSelect;
 
 export async function getTestimonialsFromDb(): Promise<Testimonial[]> {
-  return db
+  return getDb()
     .select()
     .from(testimonials)
     .where(eq(testimonials.isActive, true))

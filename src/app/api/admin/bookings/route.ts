@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { bookings } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/auth";
@@ -16,7 +16,7 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
-    await db
+    await getDb()
       .update(bookings)
       .set({ status, updatedAt: new Date() })
       .where(eq(bookings.id, id));

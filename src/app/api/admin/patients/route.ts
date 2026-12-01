@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { patients } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/auth";
@@ -10,7 +10,7 @@ export async function PUT(req: NextRequest) {
   try {
     const b = await req.json();
     if (!b.id) return NextResponse.json({ error: "id required" }, { status: 400 });
-    await db
+    await getDb()
       .update(patients)
       .set({ name: b.name, email: b.email || null, phone: b.phone })
       .where(eq(patients.id, b.id));
@@ -26,7 +26,7 @@ export async function DELETE(req: NextRequest) {
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const { id } = await req.json();
-    await db.delete(patients).where(eq(patients.id, id));
+    await getDb().delete(patients).where(eq(patients.id, id));
     return NextResponse.json({ success: true });
   } catch (e) {
     console.error("Delete patient error:", e);

@@ -9,7 +9,7 @@ export async function GET() {
       getServicesFromDb(),
       getDoctorsFromDb(),
     ]);
-    return NextResponse.json({ services, doctors });
+    return NextResponse.json({ services, doctors, demo: !process.env.MIDTRANS_SERVER_KEY });
   } catch (err) {
     console.error("Booking options error:", err);
     return NextResponse.json({ error: "Failed to load options" }, { status: 500 });

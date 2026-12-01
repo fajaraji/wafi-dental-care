@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { blogPosts } from "@/lib/db/schema";
 import { desc } from "drizzle-orm";
 import BlogDeleteButton from "./BlogDeleteButton";
 
 export default async function AdminBlogPage() {
-  const posts = await db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
+  const posts = await getDb().select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
 
   return (
     <div>

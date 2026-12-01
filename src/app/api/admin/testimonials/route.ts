@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { testimonials } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/auth";
@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   try {
     const b = await req.json();
     if (!b.patientName || !b.contentId) return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-    await db.insert(testimonials).values({
+    await getDb().insert(testimonials).values({
       patientName: b.patientName,
       rating: Number(b.rating) || 5,
       contentId: b.contentId,
@@ -30,7 +30,7 @@ export async function PUT(req: NextRequest) {
   try {
     const b = await req.json();
     if (!b.id) return NextResponse.json({ error: "id required" }, { status: 400 });
-    await db
+    await getDb()
       .update(testimonials)
       .set({
         patientName: b.patientName,
@@ -52,7 +52,7 @@ export async function DELETE(req: NextRequest) {
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const { id } = await req.json();
-    await db.delete(testimonials).where(eq(testimonials.id, id));
+    await getDb().delete(testimonials).where(eq(testimonials.id, id));
     return NextResponse.json({ success: true });
   } catch (e) {
     console.error("Delete testimonial error:", e);

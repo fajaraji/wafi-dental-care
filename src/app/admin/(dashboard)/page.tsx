@@ -1,14 +1,14 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { bookings, patients } from "@/lib/db/schema";
 
 export default async function AdminDashboardPage() {
   // Fetch stats
   const today = new Date().toISOString().slice(0, 10);
 
-  const allBookings = await db.select().from(bookings);
+  const allBookings = await getDb().select().from(bookings);
   const todayBookings = allBookings.filter((b) => b.bookingDate === today);
   const pendingBookings = allBookings.filter((b) => b.status === "pending");
-  const allPatients = await db.select().from(patients);
+  const allPatients = await getDb().select().from(patients);
 
   const totalRevenue = allBookings
     .filter((b) => b.paymentStatus === "settlement")

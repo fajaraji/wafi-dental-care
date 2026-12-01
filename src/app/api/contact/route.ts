@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { contactMessages } from "@/lib/db/schema";
 
 export async function POST(req: NextRequest) {
@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Name and message are required" }, { status: 400 });
     }
 
-    await db.insert(contactMessages).values({
+    await getDb().insert(contactMessages).values({
       name,
       email: email || null,
       phone: phone || null,

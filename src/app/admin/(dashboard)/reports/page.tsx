@@ -1,13 +1,13 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { bookings, patients, doctors, services } from "@/lib/db/schema";
 import { desc } from "drizzle-orm";
 import ExportCsvButton from "./ExportCsvButton";
 
 export default async function AdminReportsPage() {
-  const allBookings = await db.select().from(bookings).orderBy(desc(bookings.createdAt));
-  const allPatients = await db.select().from(patients);
-  const allDoctors = await db.select().from(doctors);
-  const allServices = await db.select().from(services);
+  const allBookings = await getDb().select().from(bookings).orderBy(desc(bookings.createdAt));
+  const allPatients = await getDb().select().from(patients);
+  const allDoctors = await getDb().select().from(doctors);
+  const allServices = await getDb().select().from(services);
 
   const settled = allBookings.filter((b) => b.paymentStatus === "settlement");
 

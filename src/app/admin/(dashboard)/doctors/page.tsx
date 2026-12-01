@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { doctors, doctorSchedules } from "@/lib/db/schema";
 import { dayNames } from "@/lib/utils/helpers";
 import DoctorDeleteButton from "./DoctorDeleteButton";
 
 export default async function AdminDoctorsPage() {
-  const allDoctors = await db.select().from(doctors).orderBy(doctors.id);
-  const allSchedules = await db.select().from(doctorSchedules);
+  const allDoctors = await getDb().select().from(doctors).orderBy(doctors.id);
+  const allSchedules = await getDb().select().from(doctorSchedules);
 
   return (
     <div>

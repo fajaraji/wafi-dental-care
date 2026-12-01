@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { bookings, patients, doctors, services } from "@/lib/db/schema";
 import { auth } from "@/lib/auth/auth";
 
@@ -14,10 +14,10 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const allBookings = await db.select().from(bookings);
-  const allPatients = await db.select().from(patients);
-  const allDoctors = await db.select().from(doctors);
-  const allServices = await db.select().from(services);
+  const allBookings = await getDb().select().from(bookings);
+  const allPatients = await getDb().select().from(patients);
+  const allDoctors = await getDb().select().from(doctors);
+  const allServices = await getDb().select().from(services);
 
   const settled = allBookings.filter((b) => b.paymentStatus === "settlement");
 

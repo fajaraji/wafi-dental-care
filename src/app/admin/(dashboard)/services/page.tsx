@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { services } from "@/lib/db/schema";
 import ServiceDeleteButton from "./ServiceDeleteButton";
 
 export default async function AdminServicesPage() {
-  const allServices = await db.select().from(services).orderBy(services.id);
+  const allServices = await getDb().select().from(services).orderBy(services.id);
 
   return (
     <div>

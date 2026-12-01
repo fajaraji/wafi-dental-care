@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { doctors, doctorSchedules } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/auth";
@@ -7,10 +7,10 @@ import { auth } from "@/lib/auth/auth";
 type ScheduleInput = { dayOfWeek: number; startTime: string; endTime: string };
 
 async function upsertSchedules(doctorId: number, schedules: ScheduleInput[]) {
-  await db.delete(doctorSchedules).where(eq(doctorSchedules.doctorId, doctorId));
+  await getDb().delete(doctorSchedules).where(eq(doctorSchedules.doctorId, doctorId));
   for (const s of schedules) {
     if (!s.startTime || !s.endTime) continue;
-    await db.insert(doctorSchedules).values({
+    await getDb().insert(doctorSchedules).values({
       doctorId,
       dayOfWeek: Number(s.dayOfWeek),
       startTime: s.startTime,
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
   try {
     const b = await req.json();
     if (!b.name) return NextResponse.json({ error: "name required" }, { status: 400 });
-    const [created] = await db
+    const [created] = await getDb()
       .insert(doctors)
       .values({
         name: b.name,
@@ -53,7 +53,7 @@ export async function PUT(req: NextRequest) {
   try {
     const b = await req.json();
     if (!b.id) return NextResponse.json({ error: "id required" }, { status: 400 });
-    await db
+    await getDb()
       .update(doctors)
       .set({
         name: b.name,
@@ -79,8 +79,8 @@ export async function DELETE(req: NextRequest) {
   if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const { id } = await req.json();
-    await db.delete(doctorSchedules).where(eq(doctorSchedules.doctorId, id));
-    await db.delete(doctors).where(eq(doctors.id, id));
+    await getDb().delete(doctorSchedules).where(eq(doctorSchedules.doctorId, id));
+    await getDb().delete(doctors).where(eq(doctors.id, id));
     return NextResponse.json({ success: true });
   } catch (e) {
     console.error("Delete doctor error:", e);

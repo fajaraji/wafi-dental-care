@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://wafidentalcare.id";
+  const baseUrl = "https://wafi-dental-care.fajaraji2515.workers.dev";
 
   const staticRoutes = [
     "",

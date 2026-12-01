@@ -1,10 +1,10 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { patients, bookings } from "@/lib/db/schema";
 import PatientActions from "./PatientActions";
 
 export default async function AdminPatientsPage() {
-  const allPatients = await db.select().from(patients).orderBy(patients.createdAt);
-  const allBookings = await db.select().from(bookings);
+  const allPatients = await getDb().select().from(patients).orderBy(patients.createdAt);
+  const allBookings = await getDb().select().from(bookings);
 
   return (
     <div>

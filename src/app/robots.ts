@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/admin/",
       },
     ],
-    sitemap: "https://wafidentalcare.id/sitemap.xml",
+    sitemap: "https://wafi-dental-care.fajaraji2515.workers.dev/sitemap.xml",
   };
 }

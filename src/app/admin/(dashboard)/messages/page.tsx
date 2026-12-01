@@ -1,10 +1,10 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { contactMessages } from "@/lib/db/schema";
 import { desc } from "drizzle-orm";
 import MessageReadToggle from "./MessageReadToggle";
 
 export default async function AdminMessagesPage() {
-  const messages = await db
+  const messages = await getDb()
     .select()
     .from(contactMessages)
     .orderBy(desc(contactMessages.createdAt));
