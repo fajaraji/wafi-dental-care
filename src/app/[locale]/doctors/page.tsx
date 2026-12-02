@@ -5,11 +5,8 @@ import { PageHero } from "@/components/layout/PageHero";
 import { getDoctorsFromDb } from "@/lib/db/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Tim Dokter | Wafi Dental Care - Dokter Gigi Profesional Yogyakarta",
-    description:
-      "Tim dokter gigi profesional Wafi Dental Care: spesialis endodonsi, orthodonsi, bedah mulut, dan dokter gigi umum. Berpengalaman dan bersertifikasi.",
-  };
+  const t = await getTranslations("doctors");
+  return { title: t("title"), description: t("subtitle") };
 }
 
 export default async function DoctorsPage() {
@@ -19,7 +16,6 @@ export default async function DoctorsPage() {
   return (
     <div className="min-h-screen">
       <PageHero
-        eyebrow="Tim Profesional"
         title={t("title")}
         subtitle={t("subtitle")}
         centered

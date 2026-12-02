@@ -39,7 +39,7 @@ export default function AdminLoginPage() {
           <h1 className="mt-4 text-2xl font-extrabold text-text-primary font-display">
             Wafi Admin
           </h1>
-          <p className="text-sm text-text-muted mt-1">Masuk ke dashboard admin</p>
+          <p className="text-sm text-text-muted mt-1">Masuk untuk mengelola jadwal, reservasi, dan isi situs.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Masukkan password"
+              placeholder="Masukkan kata sandi"
               className="w-full rounded-xl border-2 border-gray-200 px-4 py-3 text-text-primary focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/10 transition-all"
             />
           </div>

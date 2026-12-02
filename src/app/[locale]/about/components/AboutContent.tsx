@@ -28,15 +28,13 @@ export function AboutContent() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="inline-block rounded-full bg-brand-100 px-4 py-1.5 text-sm font-semibold text-brand-700 mb-4">
-                {t("story")}
-              </span>
+
               <h2 className="text-3xl font-extrabold text-text-primary font-display sm:text-4xl">
-                {t("title")}
+                {t("story")}
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-text-secondary">
                 {t("storyContent")}
@@ -47,8 +45,8 @@ export function AboutContent() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="relative"
             >
@@ -70,7 +68,7 @@ export function AboutContent() {
                 />
               </div>
               {/* Decorative element */}
-              <div className="absolute -bottom-6 -right-6 h-32 w-32 rounded-2xl bg-gradient-to-br from-accent-400 to-brand-600 opacity-20 blur-xl -z-10" />
+              <div className="absolute -bottom-6 -right-1 h-32 sm:-right-6 w-32 rounded-2xl bg-gradient-to-br from-accent-400 to-brand-600 opacity-20 blur-xl -z-10" />
             </motion.div>
           </div>
         </div>

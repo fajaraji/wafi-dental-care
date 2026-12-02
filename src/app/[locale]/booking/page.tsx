@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
-import { formatIDR, dayNames } from "@/lib/utils/helpers";
+import { formatIDR, dayNames, formatServiceCategory } from "@/lib/utils/helpers";
 import { formatDateDisplay } from "@/lib/booking-utils";
 import type { BookingFormData } from "@/lib/booking-utils";
 import type { Service, Doctor, DoctorSchedule } from "@/lib/db/queries";
@@ -29,7 +29,7 @@ type SnapResponse = {
 
 // ─── Sub-components ───────────────────────────────────────────
 
-function StepIndicator({ step, t }: { step: Step; t: (k: string) => string }) {
+function StepIndicator({ step, t, demo }: { step: Step; demo: boolean; t: (k: string) => string }) {
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between">
@@ -48,16 +48,16 @@ function StepIndicator({ step, t }: { step: Step; t: (k: string) => string }) {
                 {s < step ? "✓" : s}
               </div>
               <span
-                className={`mt-1.5 text-xs font-semibold whitespace-nowrap ${
+                className={`mt-1.5 text-xs font-semibold whitespace-nowrap sr-only sm:not-sr-only ${
                   s <= step ? "text-brand-600" : "text-text-muted"
                 }`}
               >
-                {t(`step${s}`)}
+                {t(demo && s === 5 ? "demoReview" : `step${s}`)}
               </span>
             </div>
             {i < 4 && (
               <div
-                className={`mx-1 mb-5 h-0.5 w-8 sm:w-16 transition-colors duration-300 ${
+                className={`mx-1 mb-5 h-0.5 w-3 sm:w-8 lg:w-16 transition-colors duration-300 ${
                   s < step ? "bg-accent-500" : "bg-gray-200"
                 }`}
               />
@@ -114,7 +114,7 @@ function SelectService({
                 <p className="font-bold text-text-primary group-hover:text-brand-600 transition-colors">
                   {isId ? svc.titleId : svc.titleEn}
                 </p>
-                <span className="text-xs text-text-muted">{svc.category}</span>
+                <span className="text-xs text-text-muted">{formatServiceCategory(svc.category, locale)}</span>
               </div>
               <div className="text-right">
                 <p className="text-sm font-extrabold text-accent-600">
@@ -410,10 +410,12 @@ function PatientDetails({
 
       <div className="space-y-4 max-w-lg">
         <div>
-          <label className="block text-sm font-semibold text-text-primary mb-1.5">
+          <label htmlFor="patient-name" className="block text-sm font-semibold text-text-primary mb-1.5">
             {t("fullName")} <span className="text-red-500">*</span>
           </label>
           <input
+            id="patient-name"
+            autoComplete="name"
             type="text"
             value={data.patientName}
             onChange={(e) => onChange({ patientName: e.target.value })}
@@ -422,10 +424,12 @@ function PatientDetails({
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-text-primary mb-1.5">
+          <label htmlFor="patient-phone" className="block text-sm font-semibold text-text-primary mb-1.5">
             {t("phone")} <span className="text-red-500">*</span>
           </label>
           <input
+            id="patient-phone"
+            autoComplete="tel"
             type="tel"
             value={data.patientPhone}
             onChange={(e) => onChange({ patientPhone: e.target.value })}
@@ -434,10 +438,12 @@ function PatientDetails({
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-text-primary mb-1.5">
+          <label htmlFor="patient-email" className="block text-sm font-semibold text-text-primary mb-1.5">
             {t("email")}
           </label>
           <input
+            id="patient-email"
+            autoComplete="email"
             type="email"
             value={data.patientEmail}
             onChange={(e) => onChange({ patientEmail: e.target.value })}
@@ -446,10 +452,11 @@ function PatientDetails({
           />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-text-primary mb-1.5">
+          <label htmlFor="patient-notes" className="block text-sm font-semibold text-text-primary mb-1.5">
             {t("notes")}
           </label>
           <textarea
+            id="patient-notes"
             value={data.notes}
             onChange={(e) => onChange({ notes: e.target.value })}
             placeholder={t("notesPlaceholder")}
@@ -479,6 +486,7 @@ function PatientDetails({
 }
 
 function ReviewAndPay({
+  demo,
   data,
   onBack,
   isProcessing,
@@ -488,6 +496,7 @@ function ReviewAndPay({
   services,
   doctors,
 }: {
+  demo: boolean;
   data: BookingFormData;
   onBack: () => void;
   isProcessing: boolean;
@@ -509,9 +518,9 @@ function ReviewAndPay({
       exit={{ opacity: 0, x: -30 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
-        {t("step5")}
+        {t(demo ? "demoReview" : "step5")}
       </h2>
-      <p className="text-text-muted mb-6">{t("step5Desc")}</p>
+      <p className="text-text-muted mb-6">{t(demo ? "demoReviewDesc" : "step5Desc")}</p>
 
       <div className="rounded-2xl bg-surface-light p-6 space-y-4">
         <div className="flex justify-between pb-3 border-b border-gray-200">
@@ -547,7 +556,7 @@ function ReviewAndPay({
           </div>
         )}
         <div className="flex justify-between pt-2">
-          <span className="text-lg font-bold text-text-primary">{ct("total")}</span>
+          <span className="text-lg font-bold text-text-primary">{demo ? t("demoPrice") : ct("total")}</span>
           <span className="text-2xl font-extrabold text-accent-600">
             {service ? formatIDR(service.price) : ""}
           </span>
@@ -589,7 +598,7 @@ function ReviewAndPay({
             </>
           ) : (
             <>
-              💳 {t("payNow")}
+              {t(demo ? "demoConfirm" : "payNow")}
             </>
           )}
         </button>
@@ -616,7 +625,8 @@ export default function BookingPage() {
     notes: "",
   });
   const requestId=useRef("");
-  const [demo,setDemo]=useState(false);
+  const [demo, setDemo] = useState(false);
+  const [optionsState, setOptionsState] = useState<"loading" | "ready" | "error">("loading");
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState("");
   const [services, setServices] = useState<Service[]>([]);
@@ -625,15 +635,19 @@ export default function BookingPage() {
   useEffect(() => {
     let mounted = true;
     fetch("/api/booking/options")
-      .then((r) => r.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("Cannot load booking options");
+        return response.json();
+      })
       .then((data) => {
         if (mounted) {
           setDemo(data.demo === true);
           setServices(data.services ?? []);
           setDoctors(data.doctors ?? []);
+          setOptionsState("ready");
         }
       })
-      .catch(() => {});
+      .catch(() => { if (mounted) setOptionsState("error"); });
     return () => {
       mounted = false;
     };
@@ -686,13 +700,20 @@ export default function BookingPage() {
       {/* Booking Steps */}
       <section className="py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          {demo && <p className="mb-5 rounded-xl bg-surface-light p-4 text-sm text-ink">{locale==="id"?"Demo portofolio. Gunakan data fiktif. Reservasi disimulasikan tanpa tagihan atau kunjungan klinik.":"Portfolio demo. Use fictional details. Reservations are simulated without a charge or a clinic appointment."}</p>}
-          <StepIndicator step={step} t={t} />
+          {demo && <p className="mb-5 rounded-xl bg-surface-light p-4 text-sm text-ink">{t("demoNotice")}</p>}
+          {optionsState !== "ready" && (
+            <p role="status" className="py-5 text-text-secondary">
+              {t(optionsState === "loading" ? "loadingOptions" : "optionsError")}
+            </p>
+          )}
+          {optionsState === "ready" && <StepIndicator step={step} t={t} demo={demo} />}
 
           {error && (
             <div className="mb-6 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
               {error}
               <button
+                type="button"
+                aria-label={t("dismissError")}
                 onClick={() => setError("")}
                 className="ml-2 font-bold hover:underline"
               >
@@ -701,7 +722,7 @@ export default function BookingPage() {
             </div>
           )}
 
-          <AnimatePresence mode="wait">
+          {optionsState === "ready" && <AnimatePresence mode="wait">
             {step === 1 && (
               <SelectService
                 key="s1"
@@ -757,6 +778,7 @@ export default function BookingPage() {
                 key="s5"
                 data={form}
                 onBack={() => setStep(4)}
+                demo={demo}
                 isProcessing={isProcessing}
                 onPay={handlePay}
                 t={t}
@@ -765,7 +787,7 @@ export default function BookingPage() {
                 doctors={doctors}
               />
             )}
-          </AnimatePresence>
+          </AnimatePresence>}
         </div>
       </section>
     </div>

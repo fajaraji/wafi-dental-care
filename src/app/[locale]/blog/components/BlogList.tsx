@@ -101,7 +101,7 @@ export function BlogList({
                     {/* Category + Date */}
                     <div className="flex items-center gap-3 mb-3">
                       <span className="rounded-full bg-brand-100 px-3 py-0.5 text-xs font-semibold text-brand-600">
-                        {isId ? post.categoryId : post.categoryEn}
+                        {post.isExample ? t("example") : (isId ? post.categoryId : post.categoryEn)}
                       </span>
                       <span className="text-xs text-text-muted">
                         {post.publishedAt

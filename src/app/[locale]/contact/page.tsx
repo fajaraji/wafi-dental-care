@@ -27,7 +27,6 @@ export default async function ContactPage({
   return (
     <div className="min-h-screen bg-white">
       <PageHero
-        eyebrow="Hubungi Kami"
         title={t("title")}
         subtitle={t("subtitle")}
         centered
@@ -129,8 +128,8 @@ export default async function ContactPage({
               <p className="text-sm font-semibold text-brand-600">🕐 {t("hours")}</p>
               <p className="mt-2 text-sm text-text-secondary whitespace-pre-line">
                 {locale === "id"
-                  ? "Senin – Minggu: 08:00–21:00 WIB"
-                  : "Monday – Sunday: 08:00–21:00 WIB"}
+                  ? "Setiap hari, pukul 08.00 sampai 21.00 WIB"
+                  : "Every day, 08:00 to 21:00 WIB"}
               </p>
             </div>
             <div className="rounded-xl bg-brand-50 p-6">

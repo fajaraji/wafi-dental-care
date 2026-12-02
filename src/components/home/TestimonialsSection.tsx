@@ -13,10 +13,6 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
-            <p className="eyebrow flex items-center gap-3">
-              <span className="hairline w-10" />
-              Testimoni
-            </p>
             <h2 className="mt-5 font-display text-4xl font-medium leading-tight text-brand-800 sm:text-5xl">
               {t("testimonials.title")}
             </h2>
@@ -60,13 +56,13 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
 
               <div className="mt-6 flex items-center gap-3 border-t border-brand-600/10 pt-5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-600/20 font-display text-sm font-semibold text-brand-700">
-                  {testimonial.patientName.charAt(0)}
+                  {testimonial.isExample ? "?" : testimonial.patientName.charAt(0)}
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-brand-800">
-                    {testimonial.patientName}
+                    {testimonial.isExample ? (isId ? "Contoh ulasan fiktif" : "Fictional sample review") : testimonial.patientName}
                   </p>
-                  <p className="text-xs text-text-muted">Pasien Wafi Dental Care</p>
+                  {!testimonial.isExample && <p className="text-xs text-text-muted">{isId ? "Pasien" : "Patient"}</p>}
                 </div>
               </div>
             </motion.div>

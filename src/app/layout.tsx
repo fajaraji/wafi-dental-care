@@ -4,14 +4,14 @@ import "./globals.css";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL("https://wafi-dental-care.fajaraji2515.workers.dev"),
   title: {
-    default: "Wafi Dental Care — Tepat Tindakanya, Jelas Biayanya",
-    template: "%s — Wafi Dental Care",
+    default: "Wafi Dental Care | Condongcatur, Sleman",
+    template: "%s | Wafi Dental Care",
   },
   description:
-    "Klinik gigi profesional di Yogyakarta. Dokter berpengalaman, alat steril, layanan lengkap. Root canal, behel, implan gigi, veneer, scaling & lebih.",
+    "Lihat layanan, biaya yang tercantum, dan jadwal dokter Wafi Dental Care di Condongcatur, Sleman.",
   keywords: [
     "dokter gigi yogyakarta",
     "klinik gigi sleman",
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     locale: "id_ID",
     alternateLocale: "en_US",
     siteName: "Wafi Dental Care",
-    title: "Wafi Dental Care — Tepat Tindakanya, Jelas Biayanya",
+    title: "Wafi Dental Care | Condongcatur, Sleman",
     description:
-      "Klinik gigi profesional di Yogyakarta. Dokter berpengalaman, alat steril, layanan lengkap.",
+      "Layanan, biaya yang tercantum, dan jadwal dokter di Condongcatur, Sleman.",
     url: "https://wafi-dental-care.fajaraji2515.workers.dev",
     images: [
       {
@@ -51,13 +51,24 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wafi Dental Care — Tepat Tindakanya, Jelas Biayanya",
+    title: "Wafi Dental Care | Condongcatur, Sleman",
     description:
-      "Klinik gigi profesional di Yogyakarta. Dokter berpengalaman, alat steril, layanan lengkap.",
+      "Layanan, biaya yang tercantum, dan jadwal dokter di Condongcatur, Sleman.",
     images: ["/og-image.png"],
   },
   category: "Healthcare",
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  if (await getLocale() !== "en") return metadata;
+  const description = "Find dental services, listed prices, and dentists’ practice hours at Wafi Dental Care in Condongcatur, Sleman.";
+  return {
+    ...metadata,
+    description,
+    openGraph: { ...metadata.openGraph, locale: "en_US", alternateLocale: "id_ID", description },
+    twitter: { ...metadata.twitter, description },
+  };
+}
 
 const jsonLd = {
   "@context": "https://schema.org",

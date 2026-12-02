@@ -4,11 +4,8 @@ import { AboutContent } from "./components/AboutContent";
 import { PageHero } from "@/components/layout/PageHero";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Tentang Kami | Wafi Dental Care - Klinik Gigi Yogyakarta",
-    description:
-      "Wafi Dental Care — klinik gigi profesional di Yogyakarta dengan motto #OnPointDentist. Tepat tindakannya, jelas biayanya. Tim dokter spesialis berpengalaman.",
-  };
+  const t = await getTranslations("about");
+  return { title: t("title"), description: t("subtitle") };
 }
 
 export default async function AboutPage() {

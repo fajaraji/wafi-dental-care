@@ -17,10 +17,6 @@ export function DoctorsSection({ doctors }: { doctors: DoctorWithSchedules[] }) 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
-            <p className="eyebrow flex items-center gap-3">
-              <span className="hairline w-10" />
-              Tim Profesional
-            </p>
             <h2 className="mt-5 font-display text-4xl font-medium leading-tight text-brand-800 sm:text-5xl">
               {t("doctors.title")}
             </h2>

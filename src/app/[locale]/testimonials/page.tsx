@@ -5,11 +5,8 @@ import { PageHero } from "@/components/layout/PageHero";
 import { getTestimonialsFromDb } from "@/lib/db/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Testimoni Pasien | Wafi Dental Care - Klinik Gigi Yogyakarta",
-    description:
-      "Pengalaman nyata pasien Wafi Dental Care. Baca testimoni tentang pelayanan dokter gigi profesional, tempat nyaman, dan hasil perawatan memuaskan.",
-  };
+  const t = await getTranslations("testimonials");
+  return { title: t("title"), description: t("subtitle") };
 }
 
 export default async function TestimonialsPage() {
@@ -19,7 +16,6 @@ export default async function TestimonialsPage() {
   return (
     <div className="min-h-screen">
       <PageHero
-        eyebrow="Testimoni"
         title={t("title")}
         subtitle={t("subtitle")}
         centered

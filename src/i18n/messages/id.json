@@ -2,46 +2,46 @@
   "home": {
     "hero": {
       "title": "Wafi Dental Care",
-      "subtitle": "Tepat Tindakanya, Jelas Biayanya",
+      "subtitle": "Tepat tindakannya, jelas biayanya.",
       "tagline": "#OnPointDentist",
-      "description": "Klinik gigi profesional di Yogyakarta dengan tim dokter spesialis berpengalaman, peralatan modern dan steril, serta 17+ layanan lengkap untuk kesehatan gigi Anda dan keluarga.",
-      "cta": "Pesan Janji Temu"
+      "description": "Lihat daftar layanan gigi, kisaran biaya, dan jadwal dokter di Condongcatur, Sleman.",
+      "cta": "Lihat jadwal"
     },
     "usp": {
       "professional": {
-        "title": "Dokter Profesional",
-        "desc": "Tim dokter gigi berpengalaman dan bersertifikasi"
+        "title": "Profil dokter",
+        "desc": "Lihat bidang praktik dan jadwal setiap dokter."
       },
       "complete": {
-        "title": "Layanan Lengkap",
-        "desc": "17+ layanan gigi untuk seluruh keluarga"
+        "title": "Daftar layanan",
+        "desc": "Cari layanan berdasarkan jenis perawatan."
       },
       "sterile": {
-        "title": "Alat Steril",
-        "desc": "Peralatan medis modern dengan sterilisasi standar tinggi"
+        "title": "Perkiraan biaya",
+        "desc": "Lihat biaya dan durasi yang tercantum pada halaman layanan."
       },
       "comfortable": {
-        "title": "Tempat Nyaman",
-        "desc": "Ruang perawatan yang bersih, modern, dan nyaman"
+        "title": "Informasi klinik",
+        "desc": "Cek alamat, jam praktik, dan nomor WhatsApp."
       }
     },
     "services": {
-      "title": "Layanan Kami",
-      "subtitle": "Solusi lengkap untuk kesehatan gigi Anda",
+      "title": "Layanan gigi",
+      "subtitle": "Bandingkan jenis layanan, durasi, dan biaya yang tercantum.",
       "viewAll": "Lihat Semua Layanan"
     },
     "doctors": {
-      "title": "Tim Dokter Kami",
-      "subtitle": "Dokter gigi profesional yang siap melayani Anda"
+      "title": "Dokter gigi",
+      "subtitle": "Lihat profil dan jam praktik."
     },
     "testimonials": {
-      "title": "Apa Kata Pasien",
-      "subtitle": "Pengalaman nyata dari pasien Wafi Dental Care"
+      "title": "Ulasan",
+      "subtitle": "Ulasan contoh diberi label pada kartu."
     },
     "cta": {
-      "title": "Siap Dapatkan Senyum Sehat?",
-      "subtitle": "Pesan janji temu sekarang dan konsultasikan kesehatan gigi Anda dengan dokter profesional kami",
-      "button": "Booking Sekarang"
+      "title": "Lihat jadwal kunjungan",
+      "subtitle": "Pilih layanan untuk melihat jadwal atau tanyakan langsung ke klinik melalui WhatsApp.",
+      "button": "Lihat jadwal"
     }
   },
   "common": {
@@ -80,7 +80,7 @@
   },
   "booking": {
     "title": "Pesan Janji Temu",
-    "subtitle": "Lengkapi langkah berikut untuk booking janji temu di Wafi Dental Care",
+    "subtitle": "Pilih layanan, dokter, dan jadwal.",
     "step1": "Pilih Layanan",
     "step1Desc": "Pilih layanan gigi yang Anda butuhkan",
     "step2": "Pilih Dokter",
@@ -116,19 +116,27 @@
     "bookingConfirmedDesc": "Tim kami akan mengkonfirmasi jadwal Anda melalui WhatsApp. Simpan kode booking Anda untuk referensi.",
     "orderId": "Kode Booking",
     "awaitingPayment": "Menunggu Pembayaran",
-    "backToHome": "Kembali ke Beranda"
+    "backToHome": "Kembali ke Beranda",
+    "demoNotice": "Ini demo portofolio. Gunakan data fiktif. Simulasi tidak membuat janji temu klinik dan tidak menarik biaya.",
+    "demoReview": "Periksa simulasi",
+    "demoReviewDesc": "Periksa rincian sebelum menyimpan reservasi demo.",
+    "demoConfirm": "Simpan reservasi demo",
+    "demoPrice": "Harga contoh",
+    "dismissError": "Tutup pesan kesalahan",
+    "loadingOptions": "Memuat layanan dan jadwal dokter.",
+    "optionsError": "Layanan belum dapat dimuat. Coba segarkan halaman."
   },
   "footer": {
-    "about": "Wafi Dental Care adalah klinik gigi profesional di Yogyakarta yang mengutamakan ketepatan tindakan dan kejelasan biaya untuk setiap pasien.",
+    "about": "Klinik gigi di Condongcatur, Sleman, Yogyakarta.",
     "services": "Layanan",
     "quickLinks": "Tautan Cepat",
     "contact": "Kontak",
     "hours": "Jam Praktik",
-    "hoursDetail": "Senin - Minggu: 08.00 - 21.00 WIB"
+    "hoursDetail": "Setiap hari, pukul 08.00 sampai 21.00 WIB"
   },
   "services": {
     "title": "Layanan Kami",
-    "subtitle": "Solusi lengkap untuk kesehatan gigi dan estetika senyum Anda",
+    "subtitle": "Lihat layanan berdasarkan jenis perawatan, biaya, dan perkiraan durasi.",
     "filterBy": "Filter Kategori",
     "priceStart": "Mulai dari",
     "minutes": "menit",
@@ -139,60 +147,63 @@
   },
   "doctors": {
     "title": "Tim Dokter Kami",
-    "subtitle": "Dokter gigi profesional, berpengalaman, dan bersertifikasi yang siap memberikan perawatan terbaik",
+    "subtitle": "Lihat bidang praktik masing-masing dokter dan jadwal yang tercantum.",
     "schedule": "Jadwal Praktik",
     "profile": "Profil",
     "bookWith": "Booking dengan {name}"
   },
   "about": {
     "title": "Tentang Wafi Dental Care",
-    "subtitle": "Klinik gigi profesional di Yogyakarta dengan motto #OnPointDentist",
-    "story": "Cerita Kami",
-    "storyContent": "Wafi Dental Care didirikan dengan visi memberikan layanan kesehatan gigi berkualitas tinggi yang transparan dan terpercaya bagi masyarakat Yogyakarta dan sekitarnya. Kami percaya bahwa setiap pasien berhak mendapatkan perawatan gigi terbaik dengan biaya yang jelas dan tanpa kejutan.",
-    "storyContent2": "Dengan tim dokter gigi profesional yang berpengalaman di berbagai bidang spesialistik, kami berkomitmen untuk terus meningkatkan kualitas layanan melalui pendidikan berkelanjutan dan investasi pada teknologi kedokteran gigi terkini.",
-    "values": "Nilai Kami",
-    "value1Title": "Tepat Tindakanya",
-    "value1Desc": "Setiap prosedur dilakukan dengan presisi tinggi berdasarkan diagnosis yang akurat dan rencana perawatan yang terukur.",
-    "value2Title": "Jelas Biayanya",
-    "value2Desc": "Transparansi biaya adalah komitmen kami. Pasien mendapatkan rincian biaya lengkap sebelum perawatan dimulai.",
-    "value3Title": "Profesional & Ramah",
-    "value3Desc": "Tim dokter dan staf kami selalu mengutamakan kenyamanan pasien dengan pendekatan yang hangat dan profesional.",
-    "value4Title": "Teknologi Modern",
-    "value4Desc": "Kami menggunakan peralatan medis terkini dengan standar sterilisasi internasional untuk keamanan maksimal.",
+    "subtitle": "Klinik gigi di Condongcatur, Sleman.",
+    "story": "Tentang klinik",
+    "storyContent": "Wafi Dental Care berlokasi di Jalan Nusa Indah, Condongcatur. Informasi layanan, biaya, dan jadwal dokter ada di situs ini.",
+    "storyContent2": "Hubungi klinik melalui WhatsApp jika ingin memastikan jadwal atau menanyakan rincian biaya.",
+    "values": "Informasi sebelum berkunjung",
+    "value1Title": "Pilihan perawatan",
+    "value1Desc": "Tanyakan pilihan perawatan pada saat konsultasi.",
+    "value2Title": "Rincian biaya",
+    "value2Desc": "Tanyakan perkiraan biaya sebelum menyetujui perawatan.",
+    "value3Title": "Jadwal dokter",
+    "value3Desc": "Lihat jam praktik masing-masing dokter.",
+    "value4Title": "Informasi fasilitas",
+    "value4Desc": "Tanyakan fasilitas yang Anda perlukan langsung ke klinik.",
     "facilities": "Fasilitas Kami",
     "facility1Title": "Ruang Tunggu Nyaman",
     "facility1Desc": "Ruang tunggu yang bersih dan nyaman dengan hiburan TV dan WiFi gratis",
-    "facility2Title": "Ruang Perawatan Modern",
-    "facility2Desc": "4 dental unit modern dengan peralatan lengkap dan sistem sterilisasi standar tinggi",
+    "facility2Title": "Ruang perawatan",
+    "facility2Desc": "Ruang untuk pemeriksaan dan perawatan gigi.",
     "facility3Title": "Ruang Sterilisasi",
     "facility3Desc": "Sterilisasi alat medis menggunakan autoclave dan ultrasonic cleaner",
     "facility4Title": "Ruang Rontgen",
-    "facility4Desc": "Dilengkapi dental X-ray untuk diagnosis yang akurat dan cepat",
+    "facility4Desc": "Hubungi klinik untuk menanyakan ketersediaan rontgen gigi.",
     "facility5Title": "Area Parkir",
     "facility5Desc": "Parkir yang memadai untuk mobil dan motor",
     "facility6Title": "Dokter Spesialis",
-    "facility6Desc": "Tim dokter dengan berbagai spesialisasi untuk menangani kebutuhan gigi Anda"
+    "facility6Desc": "Lihat profil dokter untuk mengetahui bidang praktik masing-masing."
   },
   "testimonials": {
-    "title": "Apa Kata Pasien Kami",
-    "subtitle": "Pengalaman nyata dari pasien yang telah merasakan perawatan di Wafi Dental Care",
-    "patient": "Pasien Wafi Dental Care",
-    "allTestimonials": "Semua Testimoni"
+    "title": "Ulasan",
+    "subtitle": "Ulasan contoh diberi label pada kartu.",
+    "patient": "Pasien",
+    "allTestimonials": "Semua Testimoni",
+    "example": "Contoh ulasan fiktif",
+    "empty": "Belum ada ulasan."
   },
   "blog": {
-    "title": "Blog & Artikel",
-    "subtitle": "Informasi dan tips seputar kesehatan gigi dan mulut",
+    "title": "Artikel",
+    "subtitle": "Bacaan tentang layanan gigi dan persiapan sebelum berkunjung.",
     "category": "Kategori",
     "readArticle": "Baca Artikel",
     "relatedPosts": "Artikel Terkait",
-    "shareArticle": "Bagikan"
+    "shareArticle": "Bagikan",
+    "example": "Artikel contoh"
   },
   "contact": {
     "title": "Kontak Kami",
-    "subtitle": "Hubungi kami untuk konsultasi atau booking janji temu",
-    "metaDesc": "Hubungi Wafi Dental Care Yogyakarta untuk konsultasi, booking janji temu, atau informasi layanan gigi. WhatsApp, email, atau kunjungi klinik kami.",
+    "subtitle": "Tanyakan layanan, biaya, atau jadwal kepada klinik.",
+    "metaDesc": "Alamat, jam praktik, nomor WhatsApp, dan formulir kontak Wafi Dental Care di Condongcatur, Sleman.",
     "sendMessage": "Kirim Pesan",
-    "sendMessageDesc": "Ada pertanyaan? Kirim pesan dan tim kami akan merespons secepatnya.",
+    "sendMessageDesc": "Tulis pertanyaan Anda dan sertakan cara untuk menghubungi Anda.",
     "address": "Alamat",
     "hours": "Jam Praktik",
     "phone": "Telepon",

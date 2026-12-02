@@ -12,11 +12,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await getBlogPostBySlugFromDb(slug);
-  if (!post) return { title: "Artikel Tidak Ditemukan | Wafi Dental Care" };
+  if (!post) return { title: locale === "id" ? "Artikel tidak ditemukan" : "Article not found" };
 
   const isId = locale === "id";
   return {
-    title: `${isId ? post.titleId : post.titleEn} | Wafi Dental Care Blog`,
+    title: `${isId ? post.titleId : post.titleEn}`,
     description: (isId ? post.excerptId : post.excerptEn)?.slice(0, 160),
   };
 }
@@ -58,7 +58,7 @@ export default async function BlogDetailPage({
 
           <div className="flex items-center gap-3 mb-4">
             <span className="eyebrow">
-              {isId ? post.categoryId : post.categoryEn}
+              {post.isExample ? t("example") : (isId ? post.categoryId : post.categoryEn)}
             </span>
             <span className="h-1 w-1 rounded-full bg-gold-500" />
             <span className="text-sm text-text-muted">
@@ -70,14 +70,14 @@ export default async function BlogDetailPage({
             {isId ? post.titleId : post.titleEn}
           </h1>
 
-          <div className="mt-6 flex items-center gap-3">
+          {!post.isExample && post.author && <div className="mt-6 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-600/25 font-display text-sm font-semibold text-brand-700">
               {post.author?.charAt(0)}
             </div>
             <span className="text-sm text-text-secondary">
               {ct("by")} {post.author}
             </span>
-          </div>
+          </div>}
         </div>
       </section>
 

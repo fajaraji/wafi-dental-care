@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { formatIDR } from "@/lib/utils/helpers";
+import { formatIDR, formatServiceCategory } from "@/lib/utils/helpers";
 import { getServiceBySlugFromDb, getServiceCategoriesFromDb } from "@/lib/db/queries";
 
 export async function generateMetadata({
@@ -12,11 +12,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const service = await getServiceBySlugFromDb(slug);
-  if (!service) return { title: "Layanan Tidak Ditemukan | Wafi Dental Care" };
+  if (!service) return { title: locale === "id" ? "Layanan tidak ditemukan" : "Service not found" };
 
   const isId = locale === "id";
   return {
-    title: `${isId ? service.titleId : service.titleEn} | Wafi Dental Care`,
+    title: `${isId ? service.titleId : service.titleEn}`,
     description: (isId ? service.descId : service.descEn)?.slice(0, 160),
   };
 }
@@ -52,7 +52,7 @@ export default async function ServiceDetailPage({
           </Link>
           <p className="eyebrow flex items-center gap-3">
             <span className="hairline w-10" />
-            {service.category}
+            {formatServiceCategory(service.category, locale)}
           </p>
           <h1 className="mt-5 font-display text-4xl font-medium leading-tight text-brand-800 sm:text-5xl lg:text-6xl">
             {isId ? service.titleId : service.titleEn}
@@ -95,14 +95,14 @@ export default async function ServiceDetailPage({
                   {categories.map((cat) => (
                     <Link
                       key={cat}
-                      href={`/${locale}/services`}
+                      href={{ pathname: `/${locale}/services`, query: { category: cat } }}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                         cat === service.category
                           ? "bg-brand-600 text-white"
                           : "bg-white text-text-secondary hover:bg-brand-50"
                       }`}
                     >
-                      {cat}
+                      {formatServiceCategory(cat, locale)}
                     </Link>
                   ))}
                 </div>

@@ -47,10 +47,12 @@ export default function ContactForm({ locale }: { locale: string }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block text-sm font-semibold text-text-primary mb-1">
+        <label htmlFor="contact-name" className="block text-sm font-semibold text-text-primary mb-1">
           {isId ? "Nama Lengkap" : "Full Name"} *
         </label>
         <input
+          id="contact-name"
+          autoComplete="name"
           type="text"
           required
           value={name}
@@ -60,10 +62,11 @@ export default function ContactForm({ locale }: { locale: string }) {
         />
       </div>
       <div>
-        <label className="block text-sm font-semibold text-text-primary mb-1">
+        <label htmlFor="contact-message" className="block text-sm font-semibold text-text-primary mb-1">
           {isId ? "Pesan" : "Message"} *
         </label>
         <textarea
+          id="contact-message"
           rows={4}
           required
           value={message}

@@ -5,27 +5,25 @@ import { PageHero } from "@/components/layout/PageHero";
 import { getServicesFromDb, getServiceCategoriesFromDb } from "@/lib/db/queries";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: "Layanan | Wafi Dental Care - Klinik Gigi Yogyakarta",
-    description:
-      "17+ layanan gigi lengkap di Wafi Dental Care: root canal, behel, implan, veneer, scaling, bleaching, dan banyak lagi. Melayani seluruh keluarga.",
-  };
+  const t = await getTranslations("services");
+  return { title: t("title"), description: t("subtitle") };
 }
 
-export default async function ServicesPage() {
+export default async function ServicesPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const t = await getTranslations("services");
   const services = await getServicesFromDb();
   const categories = await getServiceCategoriesFromDb();
 
+  const { category: selectedCategory } = await searchParams;
+
   return (
     <div className="min-h-screen">
       <PageHero
-        eyebrow="17+ Layanan Gigi"
         title={t("title")}
         subtitle={t("subtitle")}
         centered
       />
-      <ServicesGrid services={services} categories={categories} />
+      <ServicesGrid services={services} categories={categories} initialCategory={categories.find((category) => category === selectedCategory)} />
     </div>
   );
 }

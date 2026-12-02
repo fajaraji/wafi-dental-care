@@ -2,46 +2,46 @@
   "home": {
     "hero": {
       "title": "Wafi Dental Care",
-      "subtitle": "Precise Treatment, Transparent Pricing",
+      "subtitle": "Clear treatment options and costs.",
       "tagline": "#OnPointDentist",
-      "description": "A professional dental clinic in Yogyakarta with experienced specialist doctors, modern and sterile equipment, and 17+ complete dental services for you and your family.",
-      "cta": "Book Appointment"
+      "description": "Find dental services, listed prices, and practice hours in Condongcatur, Sleman.",
+      "cta": "View appointment times"
     },
     "usp": {
       "professional": {
-        "title": "Professional Doctors",
-        "desc": "Experienced and certified dental professionals"
+        "title": "Dentist profiles",
+        "desc": "See each dentist’s practice area and hours."
       },
       "complete": {
-        "title": "Complete Services",
-        "desc": "17+ dental services for the whole family"
+        "title": "Services",
+        "desc": "Browse by type of treatment."
       },
       "sterile": {
-        "title": "Sterile Equipment",
-        "desc": "Modern medical equipment with high-standard sterilization"
+        "title": "Listed prices",
+        "desc": "Check the price and estimated duration on each service page."
       },
       "comfortable": {
-        "title": "Comfortable Space",
-        "desc": "Clean, modern, and comfortable treatment rooms"
+        "title": "Clinic details",
+        "desc": "Find the address, hours, and WhatsApp number."
       }
     },
     "services": {
-      "title": "Our Services",
-      "subtitle": "Complete solutions for your dental health",
+      "title": "Dental services",
+      "subtitle": "Compare services, listed prices, and estimated durations.",
       "viewAll": "View All Services"
     },
     "doctors": {
-      "title": "Our Dental Team",
-      "subtitle": "Professional dentists ready to serve you"
+      "title": "Dentists",
+      "subtitle": "See dentist profiles and practice hours."
     },
     "testimonials": {
-      "title": "What Patients Say",
-      "subtitle": "Real experiences from Wafi Dental Care patients"
+      "title": "Reviews",
+      "subtitle": "Sample reviews are labeled on each card."
     },
     "cta": {
-      "title": "Ready for a Healthy Smile?",
-      "subtitle": "Book an appointment now and consult your dental health with our professional doctors",
-      "button": "Book Now"
+      "title": "Find an appointment time",
+      "subtitle": "Choose a service to see available times, or ask the clinic on WhatsApp.",
+      "button": "View appointment times"
     }
   },
   "common": {
@@ -80,7 +80,7 @@
   },
   "booking": {
     "title": "Book Appointment",
-    "subtitle": "Complete the following steps to book your appointment at Wafi Dental Care",
+    "subtitle": "Choose a service, dentist, and appointment time.",
     "step1": "Select Service",
     "step1Desc": "Choose the dental service you need",
     "step2": "Select Doctor",
@@ -116,19 +116,27 @@
     "bookingConfirmedDesc": "Our team will confirm your schedule via WhatsApp. Save your booking code for reference.",
     "orderId": "Booking Code",
     "awaitingPayment": "Awaiting Payment",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "demoNotice": "This is a portfolio demo. Use fictional details. The demo creates no clinic appointment and charges nothing.",
+    "demoReview": "Review demo booking",
+    "demoReviewDesc": "Check the details before saving the demo booking.",
+    "demoConfirm": "Save demo booking",
+    "demoPrice": "Example price",
+    "dismissError": "Dismiss error",
+    "loadingOptions": "Loading services and dentists’ schedules.",
+    "optionsError": "Services could not be loaded. Refresh the page to try again."
   },
   "footer": {
-    "about": "Wafi Dental Care is a professional dental clinic in Yogyakarta that prioritizes treatment precision and pricing transparency for every patient.",
+    "about": "Dental clinic in Condongcatur, Sleman, Yogyakarta.",
     "services": "Services",
     "quickLinks": "Quick Links",
     "contact": "Contact",
     "hours": "Opening Hours",
-    "hoursDetail": "Monday - Sunday: 08:00 - 21:00 WIB"
+    "hoursDetail": "Every day, 08:00 to 21:00 WIB"
   },
   "services": {
     "title": "Our Services",
-    "subtitle": "Complete solutions for your dental health and smile aesthetics",
+    "subtitle": "Browse treatments, listed prices, and estimated durations.",
     "filterBy": "Filter by Category",
     "priceStart": "Starting from",
     "minutes": "minutes",
@@ -139,60 +147,63 @@
   },
   "doctors": {
     "title": "Our Dental Team",
-    "subtitle": "Professional, experienced, and certified dentists ready to provide the best care",
+    "subtitle": "See each dentist’s practice area and listed hours.",
     "schedule": "Practice Schedule",
     "profile": "Profile",
     "bookWith": "Book with {name}"
   },
   "about": {
     "title": "About Wafi Dental Care",
-    "subtitle": "Professional dental clinic in Yogyakarta with the motto #OnPointDentist",
-    "story": "Our Story",
-    "storyContent": "Wafi Dental Care was founded with a vision to provide high-quality, transparent, and trustworthy dental health services for the people of Yogyakarta and surrounding areas. We believe every patient deserves the best dental care with clear, surprise-free pricing.",
-    "storyContent2": "With a team of professional dentists experienced in various specialties, we are committed to continuously improving our service quality through continuous education and investment in the latest dental technology.",
-    "values": "Our Values",
-    "value1Title": "Precise Treatment",
-    "value1Desc": "Every procedure is performed with high precision based on accurate diagnosis and measurable treatment plans.",
-    "value2Title": "Transparent Pricing",
-    "value2Desc": "Transparency in pricing is our commitment. Patients receive complete cost breakdowns before treatment begins.",
-    "value3Title": "Professional & Friendly",
-    "value3Desc": "Our team of doctors and staff always prioritize patient comfort with a warm and professional approach.",
-    "value4Title": "Modern Technology",
-    "value4Desc": "We use the latest medical equipment with international sterilization standards for maximum safety.",
+    "subtitle": "Dental clinic in Condongcatur, Sleman.",
+    "story": "About the clinic",
+    "storyContent": "Wafi Dental Care is on Jalan Nusa Indah in Condongcatur. This site lists dental services, prices, and dentists’ practice hours.",
+    "storyContent2": "Contact the clinic on WhatsApp to confirm a time or ask about costs.",
+    "values": "Before your visit",
+    "value1Title": "Treatment options",
+    "value1Desc": "Ask about your options at your consultation.",
+    "value2Title": "Costs",
+    "value2Desc": "Ask for an estimate before agreeing to treatment.",
+    "value3Title": "Dentists’ hours",
+    "value3Desc": "Check when each dentist sees patients.",
+    "value4Title": "Facilities",
+    "value4Desc": "Ask the clinic about any facilities you need.",
     "facilities": "Our Facilities",
     "facility1Title": "Comfortable Waiting Room",
     "facility1Desc": "Clean and comfortable waiting room with TV entertainment and free WiFi",
-    "facility2Title": "Modern Treatment Rooms",
-    "facility2Desc": "4 modern dental units with complete equipment and high-standard sterilization system",
+    "facility2Title": "Treatment rooms",
+    "facility2Desc": "Rooms for dental examinations and treatment.",
     "facility3Title": "Sterilization Room",
     "facility3Desc": "Medical equipment sterilization using autoclave and ultrasonic cleaner",
     "facility4Title": "X-Ray Room",
-    "facility4Desc": "Equipped with dental X-ray for accurate and fast diagnosis",
+    "facility4Desc": "Contact the clinic to ask about dental X-ray availability.",
     "facility5Title": "Parking Area",
     "facility5Desc": "Adequate parking for cars and motorcycles",
     "facility6Title": "Specialist Doctors",
-    "facility6Desc": "Team of doctors with various specializations to handle your dental needs"
+    "facility6Desc": "See dentist profiles for their practice areas."
   },
   "testimonials": {
-    "title": "What Our Patients Say",
-    "subtitle": "Real experiences from patients who have received treatment at Wafi Dental Care",
-    "patient": "Wafi Dental Care Patient",
-    "allTestimonials": "All Testimonials"
+    "title": "Reviews",
+    "subtitle": "Sample reviews are labeled on each card.",
+    "patient": "Patient",
+    "allTestimonials": "All Testimonials",
+    "example": "Fictional sample review",
+    "empty": "There are no reviews yet."
   },
   "blog": {
-    "title": "Blog & Articles",
-    "subtitle": "Information and tips about dental and oral health",
+    "title": "Articles",
+    "subtitle": "Read about dental services and preparing for a clinic visit.",
     "category": "Category",
     "readArticle": "Read Article",
     "relatedPosts": "Related Posts",
-    "shareArticle": "Share"
+    "shareArticle": "Share",
+    "example": "Sample article"
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "Reach out for consultations or appointment bookings",
-    "metaDesc": "Contact Wafi Dental Care Yogyakarta for consultations, appointment bookings, or dental service information. WhatsApp, email, or visit our clinic.",
+    "subtitle": "Ask the clinic about services, costs, or hours.",
+    "metaDesc": "Find the address, hours, WhatsApp number, and contact form for Wafi Dental Care in Condongcatur, Sleman.",
     "sendMessage": "Send Message",
-    "sendMessageDesc": "Have a question? Drop us a message and our team will respond promptly.",
+    "sendMessageDesc": "Send your question and include a way for the clinic to reach you.",
     "address": "Address",
     "hours": "Practice Hours",
     "phone": "Phone",

@@ -83,7 +83,7 @@ export function DoctorsGrid({ doctors }: { doctors: DoctorWithSchedules[] }) {
                         {dayNames[isId ? "id" : "en"][s.dayOfWeek]}
                       </span>
                       <span className="text-brand-600 font-semibold tabular-nums">
-                        {s.startTime} – {s.endTime}
+                        {s.startTime}{isId ? " sampai " : " to "}{s.endTime}
                       </span>
                     </li>
                   ))}

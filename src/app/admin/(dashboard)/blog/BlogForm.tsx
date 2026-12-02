@@ -120,7 +120,7 @@ export default function BlogForm({ post }: { post?: BlogPost }) {
         </div>
 
         <div>
-          <label className={labelCls}>Konten (ID) — pisahkan paragraf dengan baris kosong, heading pakai `## `, bullet pakai `* `</label>
+          <label className={labelCls}>Konten (ID). Pisahkan paragraf dengan baris kosong. Gunakan `## ` untuk judul dan `* ` untuk daftar.</label>
           <textarea className={inputCls} rows={10} value={form.contentId} onChange={(e) => set("contentId", e.target.value)} />
         </div>
         <div>

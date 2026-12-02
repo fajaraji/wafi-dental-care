@@ -58,16 +58,16 @@ export function TestimonialsList({ testimonials }: { testimonials: Testimonial[]
               {/* Author */}
               <div className="mt-6 flex items-center gap-3 border-t border-brand-600/10 pt-5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-600/25 font-display text-sm font-semibold text-brand-700">
-                  {testimonial.patientName.charAt(0)}
+                  {testimonial.isExample ? "?" : testimonial.patientName.charAt(0)}
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-brand-800">
-                    {testimonial.patientName}
+                    {testimonial.isExample ? (isId ? "Contoh ulasan fiktif" : "Fictional sample review") : testimonial.patientName}
                   </p>
-                  <p className="text-xs text-text-muted">{t("patient")}</p>
+                  {!testimonial.isExample && <p className="text-xs text-text-muted">{t("patient")}</p>}
                 </div>
                 <div className="ml-auto text-xs text-text-muted">
-                  {testimonial.createdAt
+                  {!testimonial.isExample && testimonial.createdAt
                     ? formatDate(new Date(testimonial.createdAt).toISOString(), locale)
                     : ""}
                 </div>

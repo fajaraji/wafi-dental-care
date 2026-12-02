@@ -4,21 +4,23 @@ import { useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
-import { formatIDR } from "@/lib/utils/helpers";
+import { formatIDR, formatServiceCategory } from "@/lib/utils/helpers";
 import type { Service } from "@/lib/db/queries";
 
 export function ServicesGrid({
   services,
   categories,
+  initialCategory = "",
 }: {
   services: Service[];
   categories: string[];
+  initialCategory?: string;
 }) {
   const locale = useLocale();
   const t = useTranslations("services");
   const ct = useTranslations("common");
   const isId = locale === "id";
-  const [activeCategory, setActiveCategory] = useState<string>("");
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
 
   const filtered = activeCategory
     ? services.filter((s) => s.category === activeCategory)
@@ -30,6 +32,7 @@ export function ServicesGrid({
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
           <button
+            aria-pressed={!activeCategory}
             onClick={() => setActiveCategory("")}
             className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors duration-200 ${
               activeCategory === ""
@@ -42,6 +45,7 @@ export function ServicesGrid({
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={activeCategory === cat}
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full border px-5 py-2 text-sm font-semibold transition-colors duration-200 ${
                 activeCategory === cat
@@ -49,7 +53,7 @@ export function ServicesGrid({
                   : "border-brand-600/20 text-text-secondary hover:border-brand-600 hover:text-brand-600"
               }`}
             >
-              {cat}
+              {formatServiceCategory(cat, locale)}
             </button>
           ))}
         </div>
@@ -73,7 +77,7 @@ export function ServicesGrid({
                   <div className="flex h-full flex-col border border-brand-600/10 bg-surface-white p-8 transition-colors duration-300 group-hover:border-gold-500/60">
                     {/* Category label */}
                     <span className="inline-flex w-fit text-[0.65rem] font-semibold uppercase tracking-widest text-gold-600">
-                      {service.category}
+                      {formatServiceCategory(service.category, locale)}
                     </span>
 
                     {/* Title */}

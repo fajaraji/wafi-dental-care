@@ -2,7 +2,7 @@
 
 [Indonesian website](https://wafi-dental-care.fajaraji2515.workers.dev/id) · [English website](https://wafi-dental-care.fajaraji2515.workers.dev/en) · [Appointment demo](https://wafi-dental-care.fajaraji2515.workers.dev/id/booking)
 
-A bilingual (Indonesian / English) dental clinic website and admin dashboard for **Wafi Dental Care** — a dental clinic in Yogyakarta, Indonesia. Includes a public marketing site, an online 5-step booking flow with **Midtrans Snap** payment, and a full admin dashboard for managing clinic operations.
+Wafi Dental Care’s bilingual site lists services and doctor schedules in Indonesian and English. The hosted appointment flow is a demo and charges nothing. A separate deployment with merchant credentials can use Midtrans Snap.
 
 ## Explore the implementation
 
@@ -14,13 +14,13 @@ A patient selects a service and an available slot. The booking and payment route
 
 ## Features
 
-- **Public website** — homepage, services (17+), doctors & schedules, blog, testimonials, about, and contact pages.
-- **Bilingual** — URL-based routing (`/id` and `/en`) powered by `next-intl`.
-- **Booking system** — 5-step flow: service → doctor → schedule → details → review & pay.
-- **Payments** — Midtrans Snap (sandbox + production) with webhook handling and signature verification.
-- **Admin dashboard** — manage bookings, patients, doctors & schedules, services, blog posts, testimonials, contact messages, and revenue reports (with CSV export).
-- **Auth** — NextAuth.js credentials authentication for admin access.
-- **SEO** — sitemap, robots, manifest, Open Graph, and Schema.org `Dentist` structured data.
+- The public site includes the service catalog, doctor schedules, articles, reviews, and clinic contact details.
+- Indonesian and English routes (`/id` and `/en`) powered by `next-intl`.
+- To try the booking demo, choose a service, doctor, and schedule, then enter fictional details and review the booking.
+- **Payments.** A separately configured Midtrans merchant enables checkout and signed webhook verification.
+- **Admin dashboard**. manage bookings, patients, doctors & schedules, services, blog posts, testimonials, contact messages, and revenue reports (with CSV export).
+- **Auth**. NextAuth.js credentials authentication for admin access.
+- **SEO**. sitemap, robots, manifest, Open Graph, and Schema.org `Dentist` structured data.
 
 ## Tech Stack
 
@@ -47,7 +47,7 @@ npx wrangler d1 migrations apply wafi-dental-care-db --local
 npm run dev
 ```
 
-The original fixtures seed 17 services, 5 doctors, 29 weekly schedules, 8 testimonials and 4 articles. The hosted portfolio uses fictional appointment data. Without a Midtrans server key, the form records an explicitly labeled demo appointment and collects no payment. Demo appointments are excluded from revenue reports. If a sandbox or production merchant is configured separately, Snap checkout and verified webhook processing use that merchant.
+The original fixtures seed 17 services, 5 doctors, 29 weekly schedules, 8 sample reviews, and 4 sample articles. The site labels unchanged sample reviews and articles. Public copy for the original catalog and articles is maintained separately from CMS records. Editor changes take precedence. The hosted portfolio uses fictional appointment data. Without a Midtrans server key, the form records an explicitly labeled demo appointment and collects no payment. Demo appointments are excluded from revenue reports. If a sandbox or production merchant is configured separately, Snap checkout and verified webhook processing use that merchant.
 
 Set a strong `AUTH_SECRET` for Auth.js. To provision or rotate an administrator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the operator's environment and run `node scripts/set-admin.mjs --remote`. Omit `--remote` for local testing. The admin dashboard at `/admin/login` requires an explicitly provisioned account.
 
@@ -76,14 +76,14 @@ src/
 
 ## Database Schema
 
-- `patients` — patient records
-- `doctors` + `doctor_schedules` — doctors and their weekly schedules
-- `services` — dental services with bilingual title/description, price, duration
-- `bookings` — appointment bookings with payment status
-- `testimonials` — patient testimonials
-- `blog_posts` — blog articles
-- `contact_messages` — messages from the contact form
-- `admin_users` — admin accounts
+- `patients`. patient records
+- `doctors` + `doctor_schedules`. doctors and their weekly schedules
+- `services`. dental services with bilingual title/description, price, duration
+- `bookings`. appointment bookings with payment status
+- `testimonials`. patient testimonials
+- `blog_posts`. blog articles
+- `contact_messages`. messages from the contact form
+- `admin_users`. admin accounts
 
 ## Deployment
 

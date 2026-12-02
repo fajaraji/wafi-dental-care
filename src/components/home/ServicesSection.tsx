@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "motion/react";
+import { formatServiceCategory } from "@/lib/utils/helpers";
 import type { Service } from "@/lib/db/queries";
 
 function formatIDR(amount: number) {
@@ -24,10 +25,6 @@ export function ServicesSection({ services }: { services: Service[] }) {
         {/* Header */}
         <div className="flex flex-wrap items-end justify-between gap-6 mb-16">
           <div className="max-w-xl">
-            <p className="eyebrow flex items-center gap-3">
-              <span className="hairline w-10" />
-              Layanan Lengkap
-            </p>
             <h2 className="mt-5 font-display text-4xl font-medium leading-tight text-brand-800 sm:text-5xl">
               {t("services.title")}
             </h2>
@@ -52,7 +49,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="mt-6 inline-flex w-fit border border-brand-600/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-brand-600">
-                {service.category}
+                {formatServiceCategory(service.category, locale)}
               </span>
               <h3 className="mt-4 font-display text-2xl font-medium leading-snug text-brand-800">
                 {isId ? service.titleId : service.titleEn}

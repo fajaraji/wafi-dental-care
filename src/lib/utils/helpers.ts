@@ -8,6 +8,18 @@ export function formatIDR(amount: number): string {
   }).format(amount);
 }
 
+const serviceCategoriesEn: Record<string, string> = {
+  Bedah: "Oral surgery",
+  Endodonsi: "Endodontics",
+  Estetik: "Cosmetic dentistry",
+  Orthodonsi: "Orthodontics",
+  Umum: "General dentistry",
+};
+
+export function formatServiceCategory(category: string, locale: string): string {
+  return locale === "en" ? (serviceCategoriesEn[category] ?? category) : category;
+}
+
 export const dayNames = {
   id: ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
   en: [

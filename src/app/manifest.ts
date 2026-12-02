@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Wafi Dental Care",
     short_name: "Wafi Dental",
     description:
-      "Klinik gigi profesional di Yogyakarta — Tepat Tindakanya, Jelas Biayanya",
+      "Informasi layanan dan jadwal Wafi Dental Care di Condongcatur, Sleman.",
     start_url: "/",
     display: "standalone",
     background_color: "#fbf9f3",

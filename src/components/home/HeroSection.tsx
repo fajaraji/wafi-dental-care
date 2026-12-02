@@ -14,6 +14,7 @@ export function HeroSection() {
         src="/images/home/hero-clinic.jpg"
         alt="Wafi Dental Care Clinic"
         className="absolute inset-0 h-full w-full object-cover"
+        fetchPriority="high"
       />
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/75" />
@@ -49,7 +50,7 @@ export function HeroSection() {
               href={`/${locale}/services`}
               className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/80 hover:bg-white/10"
             >
-              Lihat Layanan
+              {t("services.viewAll")}
             </Link>
           </div>
 

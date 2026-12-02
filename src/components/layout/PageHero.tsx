@@ -6,7 +6,7 @@ export function PageHero({
   subtitle,
   centered = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   subtitle?: ReactNode;
   centered?: boolean;
@@ -18,7 +18,7 @@ export function PageHero({
           centered ? "text-center" : ""
         }`}
       >
-        <p
+        {eyebrow && <p
           className={`eyebrow flex items-center gap-3 ${
             centered ? "justify-center" : ""
           }`}
@@ -26,7 +26,7 @@ export function PageHero({
           <span className="hairline w-10" />
           {eyebrow}
           {centered && <span className="hairline w-10" />}
-        </p>
+        </p>}
         <h1 className="mt-5 font-display text-4xl font-medium leading-tight text-brand-800 sm:text-5xl lg:text-6xl">
           {title}
         </h1>
