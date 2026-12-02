@@ -89,9 +89,9 @@ function SelectService({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
         {t("step1")}
@@ -164,9 +164,9 @@ function SelectDoctor({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
         {t("step2")}
@@ -284,9 +284,9 @@ function SelectSchedule({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
         {t("step3")}
@@ -399,9 +399,9 @@ function PatientDetails({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
         {t("step4")}
@@ -513,9 +513,9 @@ function ReviewAndPay({
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 30 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -30 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
     >
       <h2 className="text-2xl font-extrabold text-text-primary font-display mb-2">
         {t(demo ? "demoReview" : "step5")}
@@ -523,47 +523,47 @@ function ReviewAndPay({
       <p className="text-text-muted mb-6">{t(demo ? "demoReviewDesc" : "step5Desc")}</p>
 
       <div className="rounded-2xl bg-surface-light p-6 space-y-4">
-        <div className="flex justify-between pb-3 border-b border-gray-200">
+        <div className="grid gap-1 border-b border-gray-200 pb-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
           <span className="text-text-muted">{t("service")}</span>
-          <span className="font-bold text-text-primary">
+          <span className="min-w-0 wrap-anywhere font-bold text-text-primary sm:text-right">
             {service ? (isId ? service.titleId : service.titleEn) : ""}
           </span>
         </div>
-        <div className="flex justify-between pb-3 border-b border-gray-200">
+        <div className="grid gap-1 border-b border-gray-200 pb-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
           <span className="text-text-muted">{t("doctor")}</span>
-          <span className="font-bold text-text-primary">
+          <span className="min-w-0 wrap-anywhere font-bold text-text-primary sm:text-right">
             {doctor?.name || ""}
           </span>
         </div>
-        <div className="flex justify-between pb-3 border-b border-gray-200">
+        <div className="grid gap-1 border-b border-gray-200 pb-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
           <span className="text-text-muted">{t("schedule")}</span>
-          <span className="font-bold text-text-primary">
+          <span className="min-w-0 wrap-anywhere font-bold text-text-primary sm:text-right">
             {data.date ? formatDateDisplay(data.date, locale) : ""} · {data.timeSlot} WIB
           </span>
         </div>
-        <div className="flex justify-between pb-3 border-b border-gray-200">
+        <div className="grid gap-1 border-b border-gray-200 pb-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
           <span className="text-text-muted">{t("patient")}</span>
-          <span className="font-bold text-text-primary">
+          <span className="min-w-0 wrap-anywhere font-bold text-text-primary sm:text-right">
             {data.patientName} · {data.patientPhone}
           </span>
         </div>
         {data.notes && (
-          <div className="flex justify-between pb-3 border-b border-gray-200">
+          <div className="grid gap-1 border-b border-gray-200 pb-3 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
             <span className="text-text-muted">{t("notes")}</span>
-            <span className="text-sm text-text-secondary max-w-[200px] text-right">
+            <span className="min-w-0 wrap-anywhere text-sm text-text-secondary sm:text-right">
               {data.notes}
             </span>
           </div>
         )}
-        <div className="flex justify-between pt-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pt-2">
           <span className="text-lg font-bold text-text-primary">{demo ? t("demoPrice") : ct("total")}</span>
-          <span className="text-2xl font-extrabold text-accent-600">
+          <span className="text-2xl font-extrabold text-accent-800">
             {service ? formatIDR(service.price) : ""}
           </span>
         </div>
       </div>
 
-      <div className="mt-8 flex justify-between">
+      <div className="mt-8 grid gap-3 sm:flex sm:justify-between">
         <button
           onClick={onBack}
           disabled={isProcessing}
@@ -574,7 +574,7 @@ function ReviewAndPay({
         <button
           onClick={onPay}
           disabled={isProcessing}
-          className="rounded-full bg-ink px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-700 disabled:opacity-60 flex items-center gap-2"
+          className="rounded-full bg-ink px-8 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-700 disabled:opacity-60 flex justify-center items-center gap-2"
         >
           {isProcessing ? (
             <>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { motion } from "motion/react";
 import { formatServiceCategory } from "@/lib/utils/helpers";
 import type { Service } from "@/lib/db/queries";
 
@@ -37,15 +36,11 @@ export function ServicesSection({ services }: { services: Service[] }) {
         {/* Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
-            <motion.div
+            <div
               key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
               className="group flex flex-col border border-brand-600/10 bg-surface-white p-8 transition-colors duration-300 hover:border-gold-500/50"
             >
-              <span className="font-display text-sm text-gold-600">
+              <span className="font-display text-sm text-accent-800">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span className="mt-6 inline-flex w-fit border border-brand-600/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-widest text-brand-600">
@@ -55,20 +50,20 @@ export function ServicesSection({ services }: { services: Service[] }) {
                 {isId ? service.titleId : service.titleEn}
               </h3>
               <div className="mt-auto pt-6">
-                <p className="font-display text-xl text-gold-600">
+                <p className="font-display text-xl text-accent-800">
                   {formatIDR(service.price)}
                 </p>
                 <Link
                   href={`/${locale}/services/${service.slug}`}
                   className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 transition-all duration-300 group-hover:gap-3"
                 >
-                  Detail Layanan
+                  {isId ? "Detail layanan" : "Service details"}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M5 12h14m-6-6l6 6-6 6" />
                   </svg>
                 </Link>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

@@ -31,11 +31,11 @@ export function HeroSection() {
             {t("hero.title")}
           </h1>
 
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/75">
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">
             {t("hero.subtitle")}
           </p>
 
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/70">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-white/90">
             {t("hero.description")}
           </p>
 
@@ -54,23 +54,6 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Stats */}
-          <div className="mt-10 grid max-w-md grid-cols-3 divide-x divide-white/20">
-            {[
-              { num: "17+", label: "Layanan Gigi" },
-              { num: "10+", label: "Tahun Pengalaman" },
-              { num: "5000+", label: "Pasien Puas" },
-            ].map((stat) => (
-              <div key={stat.label} className="px-5 first:pl-0">
-                <div className="font-display text-3xl font-semibold text-white">
-                  {stat.num}
-                </div>
-                <div className="mt-1 text-xs uppercase tracking-wider text-white/60">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

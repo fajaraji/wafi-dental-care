@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { motion } from "motion/react";
 import type { Doctor, DoctorSchedule } from "@/lib/db/queries";
 
 type DoctorWithSchedules = Doctor & { schedules: DoctorSchedule[] };
@@ -27,13 +26,9 @@ export function DoctorsSection({ doctors }: { doctors: DoctorWithSchedules[] }) 
         </div>
 
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
-          {doctors.map((doctor, index) => (
-            <motion.div
+          {doctors.map((doctor) => (
+            <div
               key={doctor.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
               className="group flex gap-6"
             >
               {/* Portrait */}
@@ -60,14 +55,14 @@ export function DoctorsSection({ doctors }: { doctors: DoctorWithSchedules[] }) 
                 <h3 className="font-display text-xl font-medium leading-snug text-brand-800">
                   {doctor.name}
                 </h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-gold-600">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-accent-800">
                   {isId ? doctor.specialtyId : doctor.specialtyEn}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-text-muted line-clamp-3">
-                  {doctor.bioId}
+                  {isId ? doctor.bioId : doctor.bioEn}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

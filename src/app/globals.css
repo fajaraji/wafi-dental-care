@@ -55,7 +55,7 @@
   /* Text */
   --color-text-primary: #4b4842;
   --color-text-secondary: #56534a;
-  --color-text-muted: #797565;
+  --color-text-muted: #686452;
   --color-text-light: #f7f6f0;
 
   /* Fonts */
@@ -92,7 +92,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-gold-600);
+  color: var(--color-accent-800);
 }
 
 .eyebrow-dark {

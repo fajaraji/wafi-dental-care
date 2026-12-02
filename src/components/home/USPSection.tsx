@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 
 const uspItems = [
@@ -45,12 +44,8 @@ export function USPSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-px bg-brand-600/10 sm:grid-cols-2 lg:grid-cols-4 border border-brand-600/10">
           {uspItems.map((item) => (
-            <motion.div
+            <div
               key={item.key}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
               className="bg-paper p-8"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full border border-brand-600/25 text-brand-600">
@@ -62,7 +57,7 @@ export function USPSection() {
               <p className="mt-2 text-sm leading-relaxed text-text-muted">
                 {t(`usp.${item.key}.desc`)}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

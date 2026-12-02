@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useLocale } from "next-intl";
 
 const workingDays = [
@@ -21,10 +20,7 @@ export function ClinicInfo() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Map & Address */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <div
           >
             <p className="eyebrow flex items-center gap-3">
               <span className="hairline w-10" />
@@ -57,7 +53,7 @@ export function ClinicInfo() {
                     href="https://maps.app.goo.gl/3tAWSV5JY7nrmVPA6"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-gold-600"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-accent-800"
                   >
                     {isId ? "Buka di Google Maps" : "Open in Google Maps"}
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -82,13 +78,10 @@ export function ClinicInfo() {
                 className="w-full"
               />
             </div>
-          </motion.div>
+          </div>
 
           {/* Operating Hours */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <div
           >
             <p className="eyebrow flex items-center gap-3">
               <span className="hairline w-10" />
@@ -148,7 +141,7 @@ export function ClinicInfo() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

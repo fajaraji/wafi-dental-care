@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { motion } from "motion/react";
 
 export function CTASection() {
   const locale = useLocale();
@@ -19,29 +18,17 @@ export function CTASection() {
           #OnPointDentist
           <span className="hairline w-10" />
         </p>
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <h2
           className="mt-6 font-display text-4xl font-medium leading-tight text-white sm:text-5xl"
         >
           {t("cta.title")}
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+        </h2>
+        <p
           className="mt-5 mx-auto max-w-xl text-lg leading-relaxed text-white/60"
         >
           {t("cta.subtitle")}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+        </p>
+        <div
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <Link href={`/${locale}/booking`} className="btn-light">
@@ -61,7 +48,7 @@ export function CTASection() {
             </svg>
             WhatsApp
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

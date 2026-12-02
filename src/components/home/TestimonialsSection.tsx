@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useTranslations, useLocale } from "next-intl";
 import type { Testimonial } from "@/lib/db/queries";
 
@@ -23,13 +22,9 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
+          {testimonials.map((testimonial) => (
+            <div
               key={testimonial.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: (index % 4) * 0.08 }}
               className="flex flex-col bg-paper p-8"
             >
               <svg
@@ -65,7 +60,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                   {!testimonial.isExample && <p className="text-xs text-text-muted">{isId ? "Pasien" : "Patient"}</p>}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
