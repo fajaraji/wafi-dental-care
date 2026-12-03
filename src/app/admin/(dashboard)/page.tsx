@@ -1,41 +1,42 @@
+import { count, desc, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { bookings, patients } from "@/lib/db/schema";
 
 export default async function AdminDashboardPage() {
-  // Fetch stats
-  const today = new Date().toISOString().slice(0, 10);
-
-  const allBookings = await getDb().select().from(bookings);
-  const todayBookings = allBookings.filter((b) => b.bookingDate === today);
-  const pendingBookings = allBookings.filter((b) => b.status === "pending");
-  const allPatients = await getDb().select().from(patients);
-
-  const totalRevenue = allBookings
-    .filter((b) => b.paymentStatus === "settlement")
-    .reduce((sum, b) => sum + b.totalAmount, 0);
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Jakarta", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+  const db = getDb();
+  const [[totals], [patientCount], recent] = await Promise.all([
+    db.select({
+      today: sql<number>`count(case when ${bookings.bookingDate} = ${today} then 1 end)`,
+      pending: sql<number>`count(case when ${bookings.status} = 'pending' then 1 end)`,
+      paidThisMonth: sql<number>`coalesce(sum(case when ${bookings.paymentStatus} = 'settlement' and substr(${bookings.bookingDate},1,7) = ${today.slice(0,7)} then ${bookings.totalAmount} else 0 end),0)`,
+    }).from(bookings),
+    db.select({total: count()}).from(patients),
+    db.select().from(bookings).orderBy(desc(bookings.createdAt),desc(bookings.id)).limit(10),
+  ]);
 
   const stats = [
     {
       label: "Booking Hari Ini",
-      value: todayBookings.length,
+      value: totals.today,
       icon: "📅",
       color: "from-brand-600 to-accent-500",
     },
     {
-      label: "Revenue Bulan Ini",
-      value: `Rp ${(totalRevenue / 1_000_000).toFixed(1)}M`,
+      label: "Nilai reservasi lunas bulan ini",
+      value: `Rp ${totals.paidThisMonth.toLocaleString("id-ID")}`,
       icon: "💰",
       color: "from-green-500 to-emerald-600",
     },
     {
       label: "Total Pasien",
-      value: allPatients.length,
+      value: patientCount.total,
       icon: "👥",
       color: "from-blue-500 to-indigo-600",
     },
     {
       label: "Booking Pending",
-      value: pendingBookings.length,
+      value: totals.pending,
       icon: "⏳",
       color: "from-yellow-500 to-orange-600",
     },
@@ -44,7 +45,7 @@ export default async function AdminDashboardPage() {
   return (
     <div>
       <h2 className="text-xl font-extrabold text-text-primary font-display mb-6">
-        Overview
+        Ringkasan klinik
       </h2>
 
       {/* Stats Grid */}
@@ -72,7 +73,7 @@ export default async function AdminDashboardPage() {
         <h3 className="text-lg font-extrabold text-text-primary font-display mb-4">
           Booking Terbaru
         </h3>
-        <div className="rounded-2xl bg-white border border-gray-100 overflow-hidden">
+        <div className="rounded-2xl bg-white border border-gray-100 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-200 bg-gray-50 text-left">
@@ -84,7 +85,7 @@ export default async function AdminDashboardPage() {
               </tr>
             </thead>
             <tbody>
-              {allBookings.slice(0, 10).map((b) => (
+              {recent.map((b) => (
                 <tr key={b.id} className="border-b border-gray-50 hover:bg-gray-50">
                   <td className="px-6 py-3 font-mono text-xs font-bold text-brand-600">
                     {b.bookingCode}
@@ -103,7 +104,7 @@ export default async function AdminDashboardPage() {
                   </td>
                 </tr>
               ))}
-              {allBookings.length === 0 && (
+              {recent.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center text-text-muted">
                     Belum ada booking
